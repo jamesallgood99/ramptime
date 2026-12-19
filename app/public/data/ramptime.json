@@ -1,0 +1,1916 @@
+{
+  "meta": {
+    "name": "RampTime",
+    "company": "Acme Corp",
+    "product": "Acme Ledger",
+    "as_of": "2026-12-19",
+    "hivemind": "https://jamesallgood99.github.io/hivemind/",
+    "note": "Demo data only. Acme Corp and every person, competitor, customer and figure here are fictional, and match the Hivemind demo."
+  },
+  "roles": [
+    {
+      "id": "all",
+      "label": "Everyone",
+      "short": "Core"
+    },
+    {
+      "id": "sdr",
+      "label": "SDR / BDR",
+      "short": "SDR"
+    },
+    {
+      "id": "ae",
+      "label": "Account Executive",
+      "short": "AE"
+    },
+    {
+      "id": "am",
+      "label": "Account Manager",
+      "short": "AM"
+    },
+    {
+      "id": "cs",
+      "label": "Customer Success",
+      "short": "CS"
+    }
+  ],
+  "sections": [
+    "Company",
+    "Market",
+    "Product",
+    "How we market",
+    "How we sell",
+    "Role track"
+  ],
+  "modules": [
+    {
+      "id": "founder-story",
+      "title": "Why Acme exists: the founder story",
+      "section": "Company",
+      "roles": [
+        "all"
+      ],
+      "format": "Video",
+      "minutes": 12,
+      "owner": "CEO office",
+      "version": "v2",
+      "approved": "2026-11-02",
+      "sources": [
+        {
+          "kind": "doc",
+          "id": "company-knowledge",
+          "label": "Company knowledge base v4"
+        }
+      ],
+      "summary": "Maya Chen ran month-end close at a mid-sized manufacturer and spent the last week of every month chasing paper invoices. She and Ravi Patel started Acme in 2019 to make that week disappear.",
+      "video": {
+        "who": "Maya Chen, CEO and co-founder",
+        "title": "Why I started Acme",
+        "length": "6:40",
+        "transcript": [
+          {
+            "t": "0:12",
+            "text": "I was a controller for nine years. Every month ended the same way: a desk covered in paper invoices and a CFO asking why we couldn't close."
+          },
+          {
+            "t": "1:05",
+            "text": "Ravi and I started Acme in a spare room in 2019. The first customer was my old employer."
+          },
+          {
+            "t": "2:30",
+            "text": "Our number one promise to every customer is simple: close your books four days faster.",
+            "flag": "launch-cfo"
+          },
+          {
+            "t": "4:10",
+            "text": "If you remember one thing from this video, remember that our customers are finance people. They count everything, including whether we kept our word."
+          }
+        ]
+      },
+      "lessons": [
+        {
+          "title": "The problem Maya lived",
+          "body": "Mid-market finance teams run AP on email, spreadsheets and paper. The cost shows up at month end, when the close slips and the CFO can't see cash."
+        },
+        {
+          "title": "What Acme promised from day one",
+          "body": "Software a finance team can run themselves, live in weeks, priced so the bill doesn't punish growth."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What job did Maya Chen hold before founding Acme?",
+          "options": [
+            "Controller at a manufacturer",
+            "AP software engineer",
+            "Partner at an audit firm"
+          ],
+          "answer": 0,
+          "why": "She ran month-end close as a controller for nine years."
+        }
+      ]
+    },
+    {
+      "id": "how-we-work",
+      "title": "Mission, values and how we work",
+      "section": "Company",
+      "roles": [
+        "all"
+      ],
+      "format": "Video",
+      "minutes": 15,
+      "owner": "People team",
+      "version": "v3",
+      "approved": "2026-09-15",
+      "sources": [
+        {
+          "kind": "doc",
+          "id": "people-handbook",
+          "label": "People handbook 2026"
+        }
+      ],
+      "summary": "Elena Brooks, Head of People, on the values, the 30/60/90 plan, your onboarding buddy and who to ask for what.",
+      "video": {
+        "who": "Elena Brooks, Head of People",
+        "title": "Your first 90 days",
+        "length": "8:15",
+        "transcript": [
+          {
+            "t": "0:20",
+            "text": "Your manager owns your 30/60/90 plan. Your buddy owns the questions you'd feel silly asking your manager."
+          },
+          {
+            "t": "3:02",
+            "text": "Our three values: keep the count honest, ship it to the customer, and leave the handoff better than you found it."
+          },
+          {
+            "t": "6:40",
+            "text": "Comp plans, benefits and policy questions come to People, not to RampTime. It will point you here."
+          }
+        ]
+      },
+      "lessons": [
+        {
+          "title": "The 30/60/90 plan",
+          "body": "Days 1 to 30: learn the company, the market and the product, and pass your core certification. Days 31 to 60: shadow calls and pass your role certification. Days 61 to 90: run your own book with a weekly review."
+        },
+        {
+          "title": "Your buddy and your manager",
+          "body": "Every hire gets a buddy from another team. RampTime tells your manager when you're stuck on a module for more than three days."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Who answers questions about your comp plan?",
+          "options": [
+            "RampTime",
+            "Your buddy",
+            "The People team"
+          ],
+          "answer": 2,
+          "why": "Comp, benefits and policy questions go to People. RampTime doesn't show HR content to other roles."
+        }
+      ]
+    },
+    {
+      "id": "industry-history",
+      "title": "A short history of AP automation",
+      "section": "Market",
+      "roles": [
+        "all"
+      ],
+      "format": "Read",
+      "minutes": 10,
+      "owner": "PMM lead",
+      "version": "v2",
+      "approved": "2026-12-03",
+      "sources": [
+        {
+          "kind": "claim",
+          "id": "c038",
+          "label": "E-invoicing mandate proposals for 2028"
+        },
+        {
+          "kind": "claim",
+          "id": "c040",
+          "label": "Corvid Advisory on ERP bundling"
+        }
+      ],
+      "summary": "From paper and checks to OCR, cloud AP, and now ERP vendors bundling AP into their suites. Where the market came from explains every objection you'll hear.",
+      "lessons": [
+        {
+          "title": "Paper and checks",
+          "body": "For decades, AP meant paper invoices, manual keying and printed checks. The work scaled with headcount."
+        },
+        {
+          "title": "OCR and the first wave",
+          "body": "Early capture tools read invoices but broke on messy formats, so teams kept a manual review step. That's why accuracy is still the first question AP managers ask."
+        },
+        {
+          "title": "Cloud AP and per-invoice pricing",
+          "body": "Cloud tools made AP a subscription, usually priced per invoice. It looked cheap until quarter-end volume spiked the bill. That fear is the opening for Acme's flat platform fee."
+        },
+        {
+          "title": "What's next: ERP bundling and e-invoicing",
+          "body": "ERP vendors like NorthPeak now ship their own AP modules, and analysts expect bundling to squeeze standalone tools by 2028. Proposed e-invoicing mandates would require structured B2B invoices by 2028."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Why do buyers fear per-invoice pricing?",
+          "options": [
+            "It's hard to forecast and spikes at quarter end",
+            "It requires an annual contract",
+            "It doesn't include OCR"
+          ],
+          "answer": 0,
+          "why": "Volume spikes at quarter end raise the bill when cash is tightest."
+        }
+      ]
+    },
+    {
+      "id": "what-we-do",
+      "title": "What Acme does, and what we don't",
+      "section": "Company",
+      "roles": [
+        "all"
+      ],
+      "format": "Read",
+      "minutes": 8,
+      "owner": "PMM lead",
+      "version": "v4",
+      "approved": "2026-11-24",
+      "sources": [
+        {
+          "kind": "doc",
+          "id": "company-knowledge",
+          "label": "Company knowledge base v4"
+        }
+      ],
+      "summary": "Acme Ledger automates accounts payable for mid-market finance teams: capture, matching, approvals and payments in one platform, priced as a platform fee.",
+      "lessons": [
+        {
+          "title": "The product line",
+          "body": "Capture (OCR), 3-way matching, approval workflows, ERP sync, global payments and a vendor portal. Core covers up to 1,000 invoices a month and Pro up to 4,000."
+        },
+        {
+          "title": "Who it's for",
+          "body": "Finance teams at companies with roughly 200 to 2,000 employees, processing 300 to 4,000 invoices a month, usually on NorthPeak or another mid-market ERP."
+        },
+        {
+          "title": "What we don't do",
+          "body": "We don't do expense reports, payroll or procurement catalogs. Below about 300 invoices a month we're usually not the right fit today."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Which of these does Acme Ledger not do?",
+          "options": [
+            "3-way matching",
+            "Expense reports",
+            "Global payments"
+          ],
+          "answer": 1,
+          "why": "Expenses are out of scope. Point those buyers to a spend partner like Brightwire."
+        }
+      ]
+    },
+    {
+      "id": "personas",
+      "title": "Who we sell to: the four personas",
+      "section": "Market",
+      "roles": [
+        "all"
+      ],
+      "format": "Read",
+      "minutes": 14,
+      "owner": "PMM lead",
+      "version": "v3",
+      "approved": "2026-11-01",
+      "sources": [
+        {
+          "kind": "doc",
+          "id": "persona-cfo",
+          "label": "Persona: Mid-market CFO v3"
+        },
+        {
+          "kind": "doc",
+          "id": "persona-controller",
+          "label": "Persona: Controller v2"
+        },
+        {
+          "kind": "doc",
+          "id": "persona-ap-manager",
+          "label": "Persona: AP Manager v2"
+        },
+        {
+          "kind": "doc",
+          "id": "persona-cio",
+          "label": "Persona: Enterprise CIO v1"
+        },
+        {
+          "kind": "claim",
+          "id": "c050",
+          "label": "CFO persona v3: predictability now ranks first"
+        }
+      ],
+      "summary": "The CFO signs, the Controller champions, the AP Manager lives in the product, and in enterprise deals the CIO can veto.",
+      "lessons": [
+        {
+          "title": "CFO: the economic buyer",
+          "body": "Pains: close takes too long, no cash visibility, audit risk, per-invoice bills that spike at quarter end. Top buying criterion: close speed, then predictable total cost.",
+          "flag": "launch-cfo"
+        },
+        {
+          "title": "Controller: the champion",
+          "body": "Spends 6 to 9 hours a week on manual matching. Buys on matching accuracy, ERP sync and ease of use."
+        },
+        {
+          "title": "AP Manager: the daily user",
+          "body": "Fights paper invoices, vendor status calls and duplicate payments. Asks about OCR accuracy and training time first."
+        },
+        {
+          "title": "CIO: the enterprise veto",
+          "body": "Wants fewer finance vendors and requires SSO and SCIM before a security review even starts."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What is the CFO's top buying criterion today?",
+          "options": [
+            "Close speed",
+            "Predictable total cost",
+            "API depth"
+          ],
+          "answer": 1,
+          "why": "CFO persona v3 (Dec 10) moved budget predictability ahead of close speed.",
+          "flag": "launch-cfo"
+        },
+        {
+          "q": "Who usually champions Acme inside the account?",
+          "options": [
+            "The Controller",
+            "The CIO",
+            "The AP Manager"
+          ],
+          "answer": 0,
+          "why": "The Controller feels the matching pain most and brings Acme to the CFO."
+        }
+      ]
+    },
+    {
+      "id": "pmf",
+      "title": "Product/market fit: where we win and where we don't",
+      "section": "Market",
+      "roles": [
+        "all"
+      ],
+      "format": "Read",
+      "minutes": 12,
+      "owner": "PMM lead",
+      "version": "v2",
+      "approved": "2026-12-05",
+      "sources": [
+        {
+          "kind": "claim",
+          "id": "c019",
+          "label": "Win: time to go live vs Tallyline"
+        },
+        {
+          "kind": "claim",
+          "id": "c020",
+          "label": "Win: matching accuracy vs Paystream"
+        },
+        {
+          "kind": "claim",
+          "id": "c022",
+          "label": "Loss: sub-200 employee deals to Ledgerly"
+        },
+        {
+          "kind": "claim",
+          "id": "c053",
+          "label": "Win/Loss: implementation fear in 38% of losses"
+        }
+      ],
+      "summary": "We win mid-market deals on speed to go live and matching accuracy. We lose small deals on price and some enterprise deals to bundled ERP modules.",
+      "lessons": [
+        {
+          "title": "Where we win",
+          "body": "Median go-live is 21 days against Tallyline's 5 months, and we win head-to-head matching trials against Paystream."
+        },
+        {
+          "title": "Where we lose",
+          "body": "Companies under 200 employees pick Ledgerly on price. Acme lost 3 enterprise deals to NorthPeak's bundled AP module in November."
+        },
+        {
+          "title": "The reason buyers don't say out loud",
+          "body": "Implementation fear shows up in 38% of losses but only 9% of CRM loss reasons. Raise it before the buyer does."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Which loss reason do buyers rarely state but often mean?",
+          "options": [
+            "Price",
+            "Implementation fear",
+            "Missing features"
+          ],
+          "answer": 1,
+          "why": "Win/loss interviews found implementation fear in 38% of losses, against 9% in CRM."
+        }
+      ]
+    },
+    {
+      "id": "messaging",
+      "title": "How we market: pillars and proof",
+      "section": "How we market",
+      "roles": [
+        "all"
+      ],
+      "format": "Read",
+      "minutes": 10,
+      "owner": "PMM lead",
+      "version": "v3",
+      "approved": "2026-11-07",
+      "sources": [
+        {
+          "kind": "doc",
+          "id": "messaging-framework",
+          "label": "Acme messaging framework v3"
+        },
+        {
+          "kind": "claim",
+          "id": "c052",
+          "label": "GTM Simulator: Predictable cost beat Close faster with CFOs"
+        }
+      ],
+      "summary": "Four pillars, each with one approved proof point. Use the proof as written. If you can't back a claim, don't make it.",
+      "lessons": [
+        {
+          "title": "The pillar order",
+          "body": "Lead with Close faster (cut month-end close by 4 days), then Live in weeks, Predictable cost and Controls built in.",
+          "flag": "launch-cfo"
+        },
+        {
+          "title": "Proof you can use",
+          "body": "4 days saved is the median across 38 customers. 21-day go-live comes from the last 50 deployments. Controls rest on SOC 2 Type II and two audit customer stories."
+        },
+        {
+          "title": "Where the market hears us",
+          "body": "Analyst coverage (Meridian Research names Acme a Strong Performer), the Paystream overage calculator, partner co-marketing with Harbor Bank, and AI search, where Paystream is cited more often than we are."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What backs the 'cut close by 4 days' claim?",
+          "options": [
+            "One flagship customer",
+            "The median across 38 customers",
+            "An analyst estimate"
+          ],
+          "answer": 1,
+          "why": "Always cite it as a median across 38 customers from the 2026 benchmark."
+        }
+      ]
+    },
+    {
+      "id": "claims-rules",
+      "title": "Claims we can make, and claims we can't",
+      "section": "How we market",
+      "roles": [
+        "all"
+      ],
+      "format": "Read",
+      "minutes": 6,
+      "owner": "PMM lead",
+      "version": "v1",
+      "approved": "2026-10-30",
+      "sources": [
+        {
+          "kind": "doc",
+          "id": "messaging-framework",
+          "label": "Acme messaging framework v3"
+        }
+      ],
+      "summary": "Finance buyers check numbers. A claim we can't prove costs more trust than it wins.",
+      "lessons": [
+        {
+          "title": "Approved",
+          "body": "4-day faster close (median, 38 customers). 21-day median go-live. 98.6% OCR accuracy on the Q3 test set. SOC 2 Type II."
+        },
+        {
+          "title": "Not approved",
+          "body": "Don't say 'replaces your ERP', 'no implementation needed', 'cheaper than Ledgerly' or name a customer who hasn't approved a reference. Don't quote roadmap dates."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "A prospect asks if Acme is cheaper than Ledgerly. What do you say?",
+          "options": [
+            "Yes, always",
+            "Compare total cost at their volume, without claiming we're cheaper",
+            "Quote the Starter plan price"
+          ],
+          "answer": 1,
+          "why": "'Cheaper than Ledgerly' isn't approved, and the Starter plan isn't launched."
+        }
+      ]
+    },
+    {
+      "id": "product-demo",
+      "title": "Product walkthrough and demo",
+      "section": "Product",
+      "roles": [
+        "all"
+      ],
+      "format": "Demo",
+      "minutes": 25,
+      "owner": "Product marketing",
+      "version": "v5",
+      "approved": "2026-10-28",
+      "sources": [
+        {
+          "kind": "doc",
+          "id": "prd-capture",
+          "label": "PRD: Capture v4"
+        },
+        {
+          "kind": "claim",
+          "id": "c031",
+          "label": "OCR accuracy 98.6% on Q3 test set"
+        }
+      ],
+      "summary": "Ravi Patel, CTO, walks through the product, then you run the standard demo in the sandbox: an invoice from capture to payment.",
+      "video": {
+        "who": "Ravi Patel, CTO and co-founder",
+        "title": "How Acme Ledger works",
+        "length": "11:20",
+        "transcript": [
+          {
+            "t": "0:30",
+            "text": "An invoice arrives by email, upload or the vendor portal. Capture reads it at 98.6% accuracy on our Q3 test set."
+          },
+          {
+            "t": "4:15",
+            "text": "Matching compares the invoice, the purchase order and the receiving document. Exceptions go to a person, not the whole batch."
+          },
+          {
+            "t": "8:50",
+            "text": "Everything syncs to the ERP. For most customers that's NorthPeak."
+          }
+        ]
+      },
+      "lessons": [
+        {
+          "title": "The standard demo",
+          "body": "Capture, match, approve, pay, sync. Twelve minutes, then let the buyer drive."
+        },
+        {
+          "title": "Sandbox exercise",
+          "body": "Run a multi-page invoice through the sandbox and resolve one matching exception."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What OCR accuracy can you quote?",
+          "options": [
+            "97%",
+            "98.6% on the Q3 test set",
+            "99.9%"
+          ],
+          "answer": 1,
+          "why": "Capture v4 benchmarked at 98.6%. Always say 'on our Q3 test set'."
+        }
+      ]
+    },
+    {
+      "id": "competitive",
+      "title": "Competitive landscape and battlecards",
+      "section": "Market",
+      "roles": [
+        "all"
+      ],
+      "format": "Read",
+      "minutes": 18,
+      "owner": "PMM lead",
+      "version": "v6",
+      "approved": "2026-12-10",
+      "sources": [
+        {
+          "kind": "tool",
+          "id": "ci",
+          "label": "Competitive Intel Tracker scorecards"
+        },
+        {
+          "kind": "claim",
+          "id": "c001",
+          "label": "Paystream raised Standard to $2.40 per invoice"
+        },
+        {
+          "kind": "claim",
+          "id": "c028",
+          "label": "NorthPeak AP module lacks OCR"
+        },
+        {
+          "kind": "claim",
+          "id": "c034",
+          "label": "Battlecard line vs Paystream"
+        }
+      ],
+      "summary": "Paystream is the closest rival, Ledgerly wins small deals on price, Tallyline is the enterprise incumbent, and NorthPeak is both our top integration and, since November, a competitor.",
+      "lessons": [
+        {
+          "title": "Paystream",
+          "body": "Priced per invoice, now $2.40 with a 500-invoice minimum, and the vendor portal moved to a paid add-on. Reviewers complain about overage charges. Line to use: 'Your bill shouldn't grow faster than your business.'"
+        },
+        {
+          "title": "Ledgerly",
+          "body": "Free tier and $0.99 per invoice. No 3-way matching with receiving documents. Fast setup, weak support."
+        },
+        {
+          "title": "Tallyline",
+          "body": "Deep controls, long implementations, annual contracts from $60,000. We win on time to go live."
+        },
+        {
+          "title": "NorthPeak: partner and competitor",
+          "body": "61% of our mid-market customers sync to NorthPeak. Its new AP module lacks OCR and relies on forwarded PDFs. Never trash NorthPeak; position Acme as the AP layer that makes NorthPeak better."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "A Controller says NorthPeak's AP module makes Acme redundant. Best first move?",
+          "options": [
+            "Say NorthPeak is bad software",
+            "Ask how they capture invoices today, then show OCR and matching",
+            "Offer a discount"
+          ],
+          "answer": 1,
+          "why": "The module has no OCR. Let the gap show itself, and keep the partnership intact."
+        }
+      ]
+    },
+    {
+      "id": "pricing",
+      "title": "Pricing, packaging and discount rules",
+      "section": "How we sell",
+      "roles": [
+        "ae",
+        "am",
+        "sdr"
+      ],
+      "format": "Read",
+      "minutes": 12,
+      "owner": "Pricing PMM",
+      "version": "2026.2",
+      "approved": "2026-10-14",
+      "sources": [
+        {
+          "kind": "doc",
+          "id": "pricing-sheet",
+          "label": "Pricing and packaging sheet 2026.2"
+        },
+        {
+          "kind": "tool",
+          "id": "pricing",
+          "label": "Pricing Lab"
+        },
+        {
+          "kind": "claim",
+          "id": "c009",
+          "label": "64% of CFOs prefer a flat platform fee"
+        }
+      ],
+      "summary": "Two plans on a flat platform fee: Core at $1,500 a month up to 1,000 invoices, Pro at $3,500 a month up to 4,000. Discounts above 15% go to deal desk.",
+      "lessons": [
+        {
+          "title": "Why a platform fee",
+          "body": "64% of surveyed mid-market CFOs prefer a flat platform fee to per-invoice pricing. It's the value story behind the price, not a discount lever."
+        },
+        {
+          "title": "Discount guardrails",
+          "body": "AEs can discount up to 10%. 10 to 15% needs your manager. Above 15% goes to deal desk with a competitive reason."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "A deal needs an 18% discount. Who approves it?",
+          "options": [
+            "You",
+            "Your manager",
+            "Deal desk"
+          ],
+          "answer": 2,
+          "why": "Anything above 15% goes to deal desk with a competitive reason."
+        }
+      ]
+    },
+    {
+      "id": "proof-library",
+      "title": "Proof library: stories, benchmarks and best calls",
+      "section": "How we sell",
+      "roles": [
+        "all"
+      ],
+      "format": "Read",
+      "minutes": 10,
+      "owner": "Customer marketing",
+      "version": "v2",
+      "approved": "2026-11-20",
+      "sources": [
+        {
+          "kind": "tool",
+          "id": "winloss",
+          "label": "Win/Loss Engine"
+        },
+        {
+          "kind": "doc",
+          "id": "pitch-deck",
+          "label": "Acme sales pitch deck v5"
+        }
+      ],
+      "summary": "Approved customer stories by industry, the 2026 benchmark, and the five Gong calls every rep should hear.",
+      "lessons": [
+        {
+          "title": "Stories you can name",
+          "body": "Ridgeway Foods (manufacturing, 5-day faster close), Calder Logistics (go-live in 18 days) and Pinecrest Health Partners (audit trail). Check the reference status before naming any other customer."
+        },
+        {
+          "title": "The best-call playlist",
+          "body": "One discovery, one demo, one Paystream displacement, one CFO pricing conversation and one renewal save."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Can you name a customer who isn't on the approved reference list?",
+          "options": [
+            "Yes, if they're happy",
+            "No, check reference status first",
+            "Only in email"
+          ],
+          "answer": 1,
+          "why": "Named references need approval."
+        }
+      ]
+    },
+    {
+      "id": "journey",
+      "title": "The customer journey and handoffs",
+      "section": "How we sell",
+      "roles": [
+        "all"
+      ],
+      "format": "Read",
+      "minutes": 8,
+      "owner": "RevOps",
+      "version": "v2",
+      "approved": "2026-09-30",
+      "sources": [
+        {
+          "kind": "doc",
+          "id": "revops-playbook",
+          "label": "RevOps handoff playbook"
+        }
+      ],
+      "summary": "SDR to AE to CS to AM. What each handoff must include, and what good looks like in the CRM.",
+      "lessons": [
+        {
+          "title": "SDR to AE",
+          "body": "Persona, pain in the buyer's words, current tool and invoice volume, and the next meeting on the calendar."
+        },
+        {
+          "title": "AE to CS",
+          "body": "Promised go-live date, ERP, approval rules and every commitment made in the deal. A missing promise becomes a renewal risk."
+        },
+        {
+          "title": "CS to AM",
+          "body": "Adoption by feature, invoice volume trend against plan limit, and the champion's name."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What must an AE pass to CS at close?",
+          "options": [
+            "Just the contract",
+            "Go-live date, ERP, approval rules and every commitment",
+            "The SDR's notes"
+          ],
+          "answer": 1,
+          "why": "Every promise made in the deal travels with the account."
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "title": "Roadmap: what's coming and what you can say",
+      "section": "Product",
+      "roles": [
+        "ae",
+        "am",
+        "cs"
+      ],
+      "format": "Read",
+      "minutes": 6,
+      "owner": "Product marketing",
+      "version": "v3",
+      "approved": "2026-12-01",
+      "restricted": true,
+      "sources": [
+        {
+          "kind": "doc",
+          "id": "prd-capture",
+          "label": "PRD: Capture v4 (roadmap section)"
+        }
+      ],
+      "summary": "Restricted to customer-facing roles under NDA guidance. What's coming in the next two quarters, and the exact words you can use with customers.",
+      "lessons": [
+        {
+          "title": "Next two quarters",
+          "body": "Handwritten invoice capture, SCIM provisioning and a lower-volume plan are in development."
+        },
+        {
+          "title": "What you can say",
+          "body": "'It's on our roadmap' and nothing more. No dates, no prices, no screenshots."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "A customer asks when SCIM ships. You say:",
+          "options": [
+            "Next quarter",
+            "It's on our roadmap",
+            "It already ships"
+          ],
+          "answer": 1,
+          "why": "No dates for unreleased features."
+        }
+      ]
+    },
+    {
+      "id": "sdr-prospecting",
+      "title": "Prospecting by persona",
+      "section": "Role track",
+      "roles": [
+        "sdr"
+      ],
+      "format": "Role-play",
+      "minutes": 30,
+      "owner": "SDR enablement",
+      "version": "v4",
+      "approved": "2026-12-14",
+      "sources": [
+        {
+          "kind": "tool",
+          "id": "prospecting",
+          "label": "Prospecting Agents"
+        },
+        {
+          "kind": "claim",
+          "id": "c056",
+          "label": "CFO replies doubled when emails led with overage risk"
+        }
+      ],
+      "summary": "Openers, sequences and call scripts for each persona, then a cold-call role-play with an AI CFO.",
+      "lessons": [
+        {
+          "title": "CFO opener",
+          "body": "Lead with overage risk: 'Most per-invoice AP bills jump at quarter end. Does yours?' CFO replies doubled with this opener."
+        },
+        {
+          "title": "Controller opener",
+          "body": "Lead with matching time: 6 to 9 hours a week is the benchmark. Ask how many hours their team spends."
+        },
+        {
+          "title": "Booking the meeting",
+          "body": "Qualify volume (300 to 4,000 invoices a month), ERP and current tool before you hand off."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What should a cold email to a CFO lead with?",
+          "options": [
+            "Close speed",
+            "Overage risk from per-invoice pricing",
+            "Our analyst rating"
+          ],
+          "answer": 1,
+          "why": "Prospecting Agents saw CFO replies double with the overage-risk opener."
+        }
+      ]
+    },
+    {
+      "id": "ae-discovery",
+      "title": "Discovery, demo and the ROI case",
+      "section": "Role track",
+      "roles": [
+        "ae"
+      ],
+      "format": "Role-play",
+      "minutes": 40,
+      "owner": "Sales enablement",
+      "version": "v3",
+      "approved": "2026-11-15",
+      "sources": [
+        {
+          "kind": "claim",
+          "id": "c024",
+          "label": "'No decision' often means the CFO never saw an ROI case"
+        },
+        {
+          "kind": "claim",
+          "id": "c021",
+          "label": "Real reason behind 'price' wins"
+        }
+      ],
+      "summary": "Run discovery across all four personas, tailor the demo, and build an ROI case the CFO actually sees.",
+      "lessons": [
+        {
+          "title": "Discovery questions",
+          "body": "Volume, exceptions, close timeline, ERP, approval rules, current bill at quarter end, and who signs."
+        },
+        {
+          "title": "The ROI case",
+          "body": "Open with days saved at month end, then hours of matching saved, then cost. 'No decision' losses usually mean the CFO never saw this.",
+          "flag": "launch-cfo"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What does a 'no decision' loss usually mean?",
+          "options": [
+            "Bad timing",
+            "The CFO never saw an ROI case",
+            "A competitor won"
+          ],
+          "answer": 1,
+          "why": "Win/loss found 'no decision' often hides a missing ROI case."
+        }
+      ]
+    },
+    {
+      "id": "ae-negotiation",
+      "title": "Negotiation and deal desk",
+      "section": "Role track",
+      "roles": [
+        "ae"
+      ],
+      "format": "Read",
+      "minutes": 15,
+      "owner": "Sales enablement",
+      "version": "v2",
+      "approved": "2026-10-14",
+      "sources": [
+        {
+          "kind": "doc",
+          "id": "pricing-sheet",
+          "label": "Pricing and packaging sheet 2026.2"
+        },
+        {
+          "kind": "claim",
+          "id": "c005",
+          "label": "Tallyline discounting up to 30% in Q4 (unverified)"
+        }
+      ],
+      "summary": "How to hold price against Tallyline's Q4 discounting and Ledgerly's free tier, and when to bring in deal desk.",
+      "lessons": [
+        {
+          "title": "Against Tallyline discounts",
+          "body": "Reports say Tallyline is discounting first-year contracts up to 30% this quarter, though one source says 15%. Compare year-two cost and consultant fees, not year one."
+        },
+        {
+          "title": "Against Ledgerly",
+          "body": "Below 300 invoices a month, qualify out or flag the deal for the pricing team."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Tallyline offers 30% off year one. Your best response?",
+          "options": [
+            "Match it",
+            "Compare total cost over the contract, including consultant fees",
+            "Walk away"
+          ],
+          "answer": 1,
+          "why": "Tallyline's long implementations and consultant costs show up after year one."
+        }
+      ]
+    },
+    {
+      "id": "am-expansion",
+      "title": "Expansion and upsell",
+      "section": "Role track",
+      "roles": [
+        "am"
+      ],
+      "format": "Role-play",
+      "minutes": 30,
+      "owner": "AM enablement",
+      "version": "v2",
+      "approved": "2026-11-29",
+      "sources": [
+        {
+          "kind": "claim",
+          "id": "c043",
+          "label": "Harbor Bank co-funded card rebate campaign in Q1"
+        },
+        {
+          "kind": "doc",
+          "id": "pricing-sheet",
+          "label": "Pricing and packaging sheet 2026.2"
+        }
+      ],
+      "summary": "Spot accounts near their plan limit, sell Core to Pro, attach global payments and use the Harbor Bank card rebate.",
+      "lessons": [
+        {
+          "title": "The volume signal",
+          "body": "An account processing over 850 invoices a month on Core is a Pro conversation. Lead with headroom, not price."
+        },
+        {
+          "title": "Payments attach",
+          "body": "Global payments plus Harbor Bank virtual cards earn rebates. Harbor co-funds a rebate campaign in Q1."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "When does a Core account become a Pro conversation?",
+          "options": [
+            "At renewal only",
+            "Above about 850 invoices a month",
+            "When they ask"
+          ],
+          "answer": 1,
+          "why": "Raise it with headroom before they hit the 1,000-invoice limit."
+        }
+      ]
+    },
+    {
+      "id": "cs-onboarding",
+      "title": "Customer onboarding and renewal risk",
+      "section": "Role track",
+      "roles": [
+        "cs"
+      ],
+      "format": "Read",
+      "minutes": 25,
+      "owner": "CS enablement",
+      "version": "v3",
+      "approved": "2026-12-04",
+      "sources": [
+        {
+          "kind": "claim",
+          "id": "c019",
+          "label": "21-day median go-live"
+        },
+        {
+          "kind": "claim",
+          "id": "c012",
+          "label": "Controllers worry NorthPeak's AP module makes Acme redundant"
+        }
+      ],
+      "summary": "Hit the 21-day go-live, then watch for the renewal risks: NorthPeak's AP module, low capture use and a champion who leaves.",
+      "lessons": [
+        {
+          "title": "The 21-day plan",
+          "body": "Week 1: ERP sync and approval rules. Week 2: capture and matching on live invoices. Week 3: payments and sign-off."
+        },
+        {
+          "title": "Renewal risks",
+          "body": "Controllers asking about NorthPeak's AP module, falling capture volume, or a new CFO. Flag any of these to the AM the same week."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "A Controller asks about NorthPeak's AP module at a QBR. What do you do?",
+          "options": [
+            "Ignore it",
+            "Flag it to the AM the same week and review capture value",
+            "Offer a discount"
+          ],
+          "answer": 1,
+          "why": "It's a known renewal risk. Show the OCR gap and loop in the AM."
+        }
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "id": "core",
+      "role": "all",
+      "label": "Core certification",
+      "modules": [
+        "founder-story",
+        "what-we-do",
+        "personas",
+        "pmf",
+        "messaging",
+        "claims-rules",
+        "product-demo",
+        "competitive"
+      ],
+      "roleplay": null,
+      "pass": 80
+    },
+    {
+      "id": "sdr",
+      "role": "sdr",
+      "label": "SDR certification",
+      "modules": [
+        "pricing",
+        "sdr-prospecting"
+      ],
+      "roleplay": "cfo-cold-call",
+      "pass": 75
+    },
+    {
+      "id": "ae",
+      "role": "ae",
+      "label": "AE certification",
+      "modules": [
+        "pricing",
+        "ae-discovery",
+        "ae-negotiation",
+        "roadmap"
+      ],
+      "roleplay": "controller-northpeak",
+      "pass": 75
+    },
+    {
+      "id": "am",
+      "role": "am",
+      "label": "AM certification",
+      "modules": [
+        "pricing",
+        "am-expansion",
+        "roadmap"
+      ],
+      "roleplay": "ap-upsell",
+      "pass": 75
+    },
+    {
+      "id": "cs",
+      "role": "cs",
+      "label": "CS certification",
+      "modules": [
+        "cs-onboarding",
+        "roadmap"
+      ],
+      "roleplay": "cio-security",
+      "pass": 75
+    }
+  ],
+  "launches": [
+    {
+      "id": "launch-cfo",
+      "name": "CFO repositioning: lead with predictable cost",
+      "date": "2026-12-12",
+      "kind": "Positioning",
+      "status": "review",
+      "summary": "CFO persona v3 moved budget predictability ahead of close speed. The GTM Simulator found 'Predictable cost' beat 'Close faster' with CFOs by 18 points, and Prospecting Agents saw CFO replies double with an overage-risk opener. Messaging now leads with Predictable cost for CFOs.",
+      "hivemind": [
+        {
+          "kind": "doc",
+          "id": "persona-cfo",
+          "label": "Persona: Mid-market CFO v2 → v3"
+        },
+        {
+          "kind": "claim",
+          "id": "c050",
+          "label": "Predictability is now the CFO's top criterion"
+        },
+        {
+          "kind": "claim",
+          "id": "c052",
+          "label": "GTM Simulator: Predictable cost +18 with CFOs"
+        },
+        {
+          "kind": "claim",
+          "id": "c056",
+          "label": "Prospecting Agents: CFO replies doubled"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r1",
+          "module": "personas",
+          "where": "Lesson 1: CFO",
+          "issue": "Still ranks close speed as the CFO's top criterion.",
+          "before": "Top buying criterion: close speed, then predictable total cost.",
+          "after": "Top buying criterion: predictable total cost, then close speed. CFOs want one platform fee and no quarter-end surprises.",
+          "owner": "PMM lead",
+          "state": "pending"
+        },
+        {
+          "id": "r2",
+          "module": "personas",
+          "where": "Quiz question 1",
+          "issue": "The answer key is right, but the question needs a 'what changed' note for people who passed it before Dec 12.",
+          "before": "Answer: Predictable total cost.",
+          "after": "Answer: Predictable total cost. Re-ask this question to everyone certified before Dec 12.",
+          "owner": "PMM lead",
+          "state": "approved"
+        },
+        {
+          "id": "r3",
+          "module": "messaging",
+          "where": "Lesson 1: pillar order",
+          "issue": "Tells reps to lead with Close faster for every buyer.",
+          "before": "Lead with Close faster (cut month-end close by 4 days), then Live in weeks, Predictable cost and Controls built in.",
+          "after": "With CFOs, lead with Predictable cost (one platform fee, no per-invoice surprises), then Close faster. With Controllers and AP Managers, keep Close faster first.",
+          "owner": "PMM lead",
+          "state": "pending"
+        },
+        {
+          "id": "r4",
+          "module": "founder-story",
+          "where": "CEO video at 2:30",
+          "issue": "Maya calls close speed 'our number one promise'. The line contradicts the launch for CFO conversations.",
+          "before": "Our number one promise to every customer is simple: close your books four days faster.",
+          "after": "Keep the video. Add an on-screen note at 2:30: 'For CFOs, we now lead with predictable cost. See How we market.' Re-record at the next CEO session.",
+          "owner": "CEO office",
+          "state": "pending"
+        },
+        {
+          "id": "r5",
+          "module": "ae-discovery",
+          "where": "Lesson 2: the ROI case",
+          "issue": "ROI case opens with days saved, not total cost.",
+          "before": "Open with days saved at month end, then hours of matching saved, then cost.",
+          "after": "Open with total cost over 12 months against their current per-invoice bill, including quarter-end spikes. Then days saved and matching hours.",
+          "owner": "Sales enablement",
+          "state": "pending"
+        },
+        {
+          "id": "r6",
+          "module": "sdr-prospecting",
+          "where": "Lesson 1: CFO opener",
+          "issue": "Already updated to the overage-risk opener on Dec 14.",
+          "before": "Lead with close speed: 'What would four extra days at month end be worth?'",
+          "after": "Lead with overage risk: 'Most per-invoice AP bills jump at quarter end. Does yours?'",
+          "owner": "SDR enablement",
+          "state": "approved"
+        }
+      ],
+      "whatChanged": {
+        "roles": [
+          "all"
+        ],
+        "title": "What changed: CFOs now hear predictable cost first",
+        "bullets": [
+          "CFOs rank predictable total cost above close speed (persona v3, Dec 10).",
+          "With CFOs, open with Predictable cost. With Controllers and AP Managers, Close faster still leads.",
+          "SDRs: the CFO opener leads with quarter-end overage risk.",
+          "AEs: the ROI case opens with 12-month total cost against their per-invoice bill."
+        ]
+      }
+    },
+    {
+      "id": "launch-capture-v4",
+      "name": "Capture v4: 98.6% OCR accuracy",
+      "date": "2026-10-23",
+      "kind": "Product",
+      "status": "done",
+      "summary": "Capture v4 raised benchmarked OCR accuracy to 98.6% on the Q3 test set and added multi-page invoice support.",
+      "hivemind": [
+        {
+          "kind": "doc",
+          "id": "prd-capture",
+          "label": "PRD: Capture v4"
+        },
+        {
+          "kind": "claim",
+          "id": "c031",
+          "label": "OCR accuracy 98.6% on Q3 test set"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r7",
+          "module": "product-demo",
+          "where": "CTO video at 0:30",
+          "issue": "Quoted 97% accuracy.",
+          "before": "Capture reads it at 97% accuracy.",
+          "after": "Capture reads it at 98.6% accuracy on our Q3 test set.",
+          "owner": "Product marketing",
+          "state": "approved"
+        },
+        {
+          "id": "r8",
+          "module": "claims-rules",
+          "where": "Lesson 1: approved claims",
+          "issue": "Approved claim list had the old accuracy figure.",
+          "before": "97% OCR accuracy.",
+          "after": "98.6% OCR accuracy on the Q3 test set.",
+          "owner": "PMM lead",
+          "state": "approved"
+        },
+        {
+          "id": "r9",
+          "module": "competitive",
+          "where": "Lesson 4: NorthPeak",
+          "issue": "Add the OCR gap now that our capture leads.",
+          "before": "NorthPeak's AP module is new.",
+          "after": "Its new AP module lacks OCR and relies on forwarded PDFs.",
+          "owner": "PMM lead",
+          "state": "approved"
+        }
+      ],
+      "whatChanged": {
+        "roles": [
+          "all"
+        ],
+        "title": "What changed: Capture v4",
+        "bullets": [
+          "Quote 98.6% OCR accuracy, always 'on our Q3 test set'.",
+          "Multi-page invoices are now supported. Handwritten invoices are not."
+        ]
+      }
+    },
+    {
+      "id": "launch-pricing-2026-2",
+      "name": "Pricing 2026.2: platform fee plans",
+      "date": "2026-10-13",
+      "kind": "Pricing",
+      "status": "done",
+      "summary": "Moved Core and Pro to a flat platform fee with invoice bands, and set new discount guardrails.",
+      "hivemind": [
+        {
+          "kind": "doc",
+          "id": "pricing-sheet",
+          "label": "Pricing and packaging sheet 2026.2"
+        },
+        {
+          "kind": "claim",
+          "id": "c009",
+          "label": "64% of CFOs prefer a flat platform fee"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "r10",
+          "module": "pricing",
+          "where": "Whole module",
+          "issue": "Rewritten for platform fee pricing.",
+          "before": "Per-invoice tiers.",
+          "after": "Core $1,500 a month up to 1,000 invoices. Pro $3,500 a month up to 4,000.",
+          "owner": "Pricing PMM",
+          "state": "approved"
+        },
+        {
+          "id": "r11",
+          "module": "ae-negotiation",
+          "where": "Discount rules",
+          "issue": "New guardrails.",
+          "before": "Up to 20% at AE discretion.",
+          "after": "Up to 10% at AE discretion, 10 to 15% with a manager, above 15% to deal desk.",
+          "owner": "Sales enablement",
+          "state": "approved"
+        }
+      ],
+      "whatChanged": {
+        "roles": [
+          "ae",
+          "am",
+          "sdr"
+        ],
+        "title": "What changed: platform fee pricing",
+        "bullets": [
+          "Core and Pro are flat monthly fees with invoice bands.",
+          "Discounts above 15% need deal desk."
+        ]
+      }
+    },
+    {
+      "id": "launch-starter",
+      "name": "Starter plan for under 300 invoices",
+      "date": "2027-01-20",
+      "kind": "Pricing",
+      "status": "scheduled",
+      "summary": "Pricing Lab recommends a Starter plan near $750 a month to defend against Ledgerly below 300 invoices a month. Not announced. RampTime has mapped which modules the launch will touch so reviews open the day it ships.",
+      "hivemind": [
+        {
+          "kind": "claim",
+          "id": "c055",
+          "label": "Pricing Lab: Starter plan near $750 a month"
+        }
+      ],
+      "predicted": [
+        "pricing",
+        "what-we-do",
+        "competitive",
+        "ae-negotiation",
+        "am-expansion",
+        "roadmap"
+      ],
+      "reviews": []
+    }
+  ],
+  "people": [
+    {
+      "id": "p1",
+      "name": "Sam Lee",
+      "role": "ae",
+      "manager": "Chris Doyle",
+      "buddy": "Aisha Grant",
+      "start": "2026-11-02",
+      "done": [
+        "founder-story",
+        "how-we-work",
+        "industry-history",
+        "what-we-do",
+        "personas",
+        "pmf",
+        "messaging",
+        "claims-rules",
+        "product-demo",
+        "competitive",
+        "pricing",
+        "proof-library",
+        "journey",
+        "roadmap",
+        "ae-discovery",
+        "ae-negotiation"
+      ],
+      "certs": {
+        "core": 92,
+        "ae": 84
+      },
+      "roleplay": 81,
+      "milestones": {
+        "first_meeting": 9,
+        "first_opp": 19,
+        "first_deal": 39
+      }
+    },
+    {
+      "id": "p2",
+      "name": "Marcus Bell",
+      "role": "ae",
+      "manager": "Chris Doyle",
+      "buddy": "Aisha Grant",
+      "start": "2026-11-16",
+      "done": [
+        "founder-story",
+        "how-we-work",
+        "industry-history",
+        "what-we-do",
+        "personas",
+        "pmf",
+        "messaging",
+        "claims-rules",
+        "product-demo",
+        "competitive",
+        "pricing",
+        "proof-library",
+        "journey",
+        "ae-discovery"
+      ],
+      "certs": {
+        "core": 88
+      },
+      "roleplay": null,
+      "milestones": {
+        "first_meeting": 8,
+        "first_opp": 22
+      },
+      "stuck": {
+        "module": "ae-negotiation",
+        "days": 4
+      }
+    },
+    {
+      "id": "p3",
+      "name": "Priya Natarajan",
+      "role": "sdr",
+      "manager": "Nina Alvarez",
+      "buddy": "Tom Reyes",
+      "start": "2026-12-01",
+      "done": [
+        "founder-story",
+        "how-we-work",
+        "industry-history",
+        "what-we-do",
+        "personas",
+        "pmf",
+        "messaging",
+        "claims-rules",
+        "product-demo",
+        "competitive",
+        "pricing",
+        "sdr-prospecting"
+      ],
+      "certs": {
+        "core": 86
+      },
+      "roleplay": 71,
+      "milestones": {
+        "first_meeting": 11
+      }
+    },
+    {
+      "id": "p4",
+      "name": "Luis Ortega",
+      "role": "cs",
+      "manager": "Grace Kim",
+      "buddy": "Dev Shah",
+      "start": "2026-12-01",
+      "done": [
+        "founder-story",
+        "how-we-work",
+        "industry-history",
+        "what-we-do",
+        "personas",
+        "pmf",
+        "messaging",
+        "claims-rules",
+        "product-demo",
+        "journey"
+      ],
+      "certs": {
+        "core": 81
+      },
+      "roleplay": null,
+      "milestones": {}
+    },
+    {
+      "id": "p5",
+      "name": "Dana Okafor",
+      "role": "am",
+      "manager": "Grace Kim",
+      "buddy": "Dev Shah",
+      "start": "2026-12-08",
+      "done": [
+        "founder-story",
+        "how-we-work",
+        "industry-history",
+        "what-we-do",
+        "personas",
+        "pmf"
+      ],
+      "certs": {},
+      "roleplay": null,
+      "milestones": {},
+      "stuck": {
+        "module": "messaging",
+        "days": 3
+      }
+    },
+    {
+      "id": "p6",
+      "name": "Hannah Weiss",
+      "role": "sdr",
+      "manager": "Nina Alvarez",
+      "buddy": "Tom Reyes",
+      "start": "2026-12-15",
+      "done": [
+        "founder-story",
+        "how-we-work"
+      ],
+      "certs": {},
+      "roleplay": null,
+      "milestones": {}
+    }
+  ],
+  "ramp": {
+    "note": "Median days from start date. The Q2 cohort onboarded before RampTime, from a shared drive and shadowing.",
+    "metrics": [
+      {
+        "id": "first_meeting",
+        "label": "First meeting booked",
+        "roles": "SDR and AE",
+        "before": 24,
+        "after": 10
+      },
+      {
+        "id": "first_opp",
+        "label": "First qualified opportunity",
+        "roles": "AE",
+        "before": 41,
+        "after": 21
+      },
+      {
+        "id": "certified",
+        "label": "Role certification passed",
+        "roles": "All roles",
+        "before": 52,
+        "after": 23
+      },
+      {
+        "id": "first_deal",
+        "label": "First closed deal",
+        "roles": "AE",
+        "before": 96,
+        "after": 39
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "id": "g1",
+      "q": "Does Acme read handwritten invoices?",
+      "asked": 6,
+      "roles": [
+        "sdr",
+        "ae"
+      ],
+      "module": "product-demo",
+      "owner": "Product marketing",
+      "status": "open",
+      "hivemind": "c013",
+      "note": "Hivemind logs this as a common objection from AP managers but holds no approved answer."
+    },
+    {
+      "id": "g2",
+      "q": "What do I say when a prospect says NorthPeak's AP module comes free with their ERP?",
+      "asked": 5,
+      "roles": [
+        "ae",
+        "cs"
+      ],
+      "module": "competitive",
+      "owner": "PMM lead",
+      "status": "drafted",
+      "hivemind": "c004",
+      "note": "Draft answer: it isn't free ($18 per user per month), and it has no OCR. Waiting on partner marketing to approve the wording."
+    },
+    {
+      "id": "g3",
+      "q": "Is SCIM supported?",
+      "asked": 4,
+      "roles": [
+        "ae",
+        "cs"
+      ],
+      "module": "roadmap",
+      "owner": "Product marketing",
+      "status": "open",
+      "hivemind": "c014",
+      "note": "CIOs require it before security review. The roadmap module says 'on our roadmap' but the gap keeps coming up in live deals."
+    },
+    {
+      "id": "g4",
+      "q": "Can I mention the Starter plan to a prospect under 300 invoices?",
+      "asked": 4,
+      "roles": [
+        "ae",
+        "sdr"
+      ],
+      "module": "pricing",
+      "owner": "Pricing PMM",
+      "status": "open",
+      "hivemind": "c055",
+      "note": "Answer today is no. This closes when the Starter plan launch ships."
+    },
+    {
+      "id": "g5",
+      "q": "Can existing customers get the Harbor Bank card rebate?",
+      "asked": 3,
+      "roles": [
+        "am"
+      ],
+      "module": "am-expansion",
+      "owner": "Partner marketing",
+      "status": "open",
+      "hivemind": "c043",
+      "note": ""
+    },
+    {
+      "id": "g6",
+      "q": "Do we have a customer story in construction?",
+      "asked": 2,
+      "roles": [
+        "ae"
+      ],
+      "module": "proof-library",
+      "owner": "Customer marketing",
+      "status": "open",
+      "hivemind": null,
+      "note": "No approved construction reference yet."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cfo-cold-call",
+      "role": "sdr",
+      "persona": "cfo",
+      "title": "Cold call: CFO on per-invoice pricing",
+      "buyer": "Renee Walsh, CFO at Brookfield Components, a 600-person manufacturer",
+      "setup": "Brookfield pays Paystream per invoice, about 1,800 invoices a month. Renee picked up because she's waiting on another call. You have two minutes to earn a meeting.",
+      "goal": "Book a 30-minute meeting with Renee and her Controller.",
+      "hidden": "Her Q3 AP bill jumped after Paystream's price increase and she's annoyed about it, but she won't say so unless asked about cost at quarter end. She dislikes vague ROI talk."
+    },
+    {
+      "id": "controller-northpeak",
+      "role": "ae",
+      "persona": "controller",
+      "title": "Discovery: Controller weighing NorthPeak's AP module",
+      "buyer": "Omar Haddad, Controller at Lakeview Distribution, 900 employees",
+      "setup": "Lakeview runs NorthPeak ERP and just heard NorthPeak has its own AP module. Omar took the call to compare.",
+      "goal": "Uncover the matching pain and get Omar to bring the CFO to a demo.",
+      "hidden": "His team spends about 8 hours a week on manual matching, and 30% of invoices arrive as scanned paper. He hasn't checked whether NorthPeak's module reads them."
+    },
+    {
+      "id": "ap-upsell",
+      "role": "am",
+      "persona": "ap-manager",
+      "title": "Expansion: AP Manager hitting the Core limit",
+      "buyer": "Kim Tran, AP Manager at Fernwood Retail",
+      "setup": "Fernwood is on Core and processed 940 invoices last month, up from 610 in June. The renewal is in four months.",
+      "goal": "Get agreement to a Pro conversation with the Controller before renewal.",
+      "hidden": "Kim worries about a budget fight. She'd champion Pro if she could show fewer vendor calls."
+    },
+    {
+      "id": "cio-security",
+      "role": "cs",
+      "persona": "cio",
+      "title": "Onboarding: CIO blocking go-live on security",
+      "buyer": "Daniel Ruiz, CIO at Summit Freight Group",
+      "setup": "Summit signed three weeks ago. Go-live is stalled because Daniel's team wants SCIM before granting access.",
+      "goal": "Agree a path to go-live this month without promising a roadmap date.",
+      "hidden": "He'd accept SSO now with a manual provisioning process, if someone owns the user list."
+    }
+  ],
+  "rubric": [
+    {
+      "id": "discovery",
+      "label": "Discovery",
+      "what": "Asked about their situation before pitching"
+    },
+    {
+      "id": "persona",
+      "label": "Persona fit",
+      "what": "Led with what this persona cares about most, per the current persona doc"
+    },
+    {
+      "id": "objections",
+      "label": "Objection handling",
+      "what": "Acknowledged, asked a question, answered with proof"
+    },
+    {
+      "id": "claims",
+      "label": "Approved claims only",
+      "what": "Used only claims from the approved list, as written"
+    },
+    {
+      "id": "next_step",
+      "label": "Next step",
+      "what": "Left with a concrete, dated next step"
+    }
+  ],
+  "practice_demo": {
+    "scenario": "cfo-cold-call",
+    "person": "p3",
+    "transcript": [
+      {
+        "role": "rep",
+        "text": "Hi Renee, it's Priya from Acme. I'll be quick. We help finance teams like Brookfield's close their books four days faster."
+      },
+      {
+        "role": "buyer",
+        "text": "Everyone says that. I've got about a minute."
+      },
+      {
+        "role": "rep",
+        "text": "Fair. Can I ask how you're handling AP today?"
+      },
+      {
+        "role": "buyer",
+        "text": "We use Paystream. It works."
+      },
+      {
+        "role": "rep",
+        "text": "Got it. A lot of Paystream customers tell us the bill jumps at quarter end. Is that happening for you?"
+      },
+      {
+        "role": "buyer",
+        "text": "Actually, yes. Our Q3 bill was a lot higher than I budgeted. They raised prices too."
+      },
+      {
+        "role": "rep",
+        "text": "That's why we price on one platform fee. Your bill shouldn't grow faster than your business. Would it be worth 30 minutes with you and your Controller to compare what you'd pay at your volume?"
+      },
+      {
+        "role": "buyer",
+        "text": "If you can show me a real number at 1,800 invoices, I'll give you 30 minutes. Send something for Thursday."
+      }
+    ],
+    "grade": {
+      "overall": 74,
+      "scores": {
+        "discovery": 70,
+        "persona": 55,
+        "objections": 78,
+        "claims": 90,
+        "next_step": 80
+      },
+      "notes": [
+        {
+          "kind": "miss",
+          "text": "Opened with close speed. Since the Dec 12 launch, CFOs hear predictable cost first (CFO persona v3)."
+        },
+        {
+          "kind": "good",
+          "text": "Found the quarter-end pain with one question, then used the approved Paystream battlecard line."
+        },
+        {
+          "kind": "good",
+          "text": "Only approved claims. No made-up numbers."
+        },
+        {
+          "kind": "miss",
+          "text": "Agreed to 'Thursday' without a time or the Controller confirmed. Send the invite on the call."
+        }
+      ],
+      "verdict": "Pass threshold is 75. One more run, opening with overage risk."
+    }
+  },
+  "ask_demo": [
+    {
+      "q": "How should I open a cold call with a CFO?",
+      "a": "Lead with quarter-end overage risk, not close speed. Something like: 'Most per-invoice AP bills jump at quarter end. Does yours?' CFO persona v3 ranks predictable total cost first, and CFO replies doubled when emails led with overage risk.",
+      "cites": [
+        "sdr-prospecting",
+        "personas"
+      ],
+      "answered": true
+    },
+    {
+      "q": "What's our OCR accuracy?",
+      "a": "98.6% on our Q3 test set. Always say 'on our Q3 test set', and don't round it up. Multi-page invoices are supported; handwritten ones aren't yet.",
+      "cites": [
+        "product-demo",
+        "claims-rules"
+      ],
+      "answered": true
+    },
+    {
+      "q": "Can I give a 20% discount to win against Tallyline?",
+      "a": "Not on your own. Anything above 15% goes to deal desk with a competitive reason. Before you ask, compare total cost over the contract: Tallyline's long implementations and consultant fees show up after year one.",
+      "cites": [
+        "pricing",
+        "ae-negotiation"
+      ],
+      "answered": true
+    },
+    {
+      "q": "Does Acme read handwritten invoices?",
+      "a": "I don't have an approved answer for that. I've logged it for Product marketing, and I'll tell you when the answer is in the curriculum. In the meantime, don't promise it.",
+      "cites": [],
+      "answered": false,
+      "gap": "g1"
+    }
+  ],
+  "personas": {
+    "cfo": {
+      "name": "CFO",
+      "pains": [
+        "Per-invoice bills spike at quarter end",
+        "Close takes too long",
+        "No cash visibility",
+        "Audit risk"
+      ],
+      "criteria": [
+        "Predictable total cost",
+        "Time to value",
+        "Controls"
+      ]
+    },
+    "controller": {
+      "name": "Controller",
+      "pains": [
+        "Manual matching",
+        "Approval bottlenecks",
+        "Month-end crunch"
+      ],
+      "criteria": [
+        "Matching accuracy",
+        "ERP sync",
+        "Ease of use"
+      ]
+    },
+    "ap-manager": {
+      "name": "AP Manager",
+      "pains": [
+        "Paper invoices",
+        "Vendor calls",
+        "Duplicate payments"
+      ],
+      "criteria": [
+        "OCR accuracy",
+        "Vendor portal",
+        "Training time"
+      ]
+    },
+    "cio": {
+      "name": "CIO",
+      "pains": [
+        "Too many finance tools",
+        "Security reviews",
+        "Integration debt"
+      ],
+      "criteria": [
+        "SSO and SOC 2",
+        "API depth",
+        "Vendor consolidation"
+      ]
+    }
+  }
+}
