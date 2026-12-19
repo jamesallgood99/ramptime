@@ -4,7 +4,7 @@ Status: v1 demo built · Owner: James Allgood · Last updated: Dec 19, 2026
 
 ## Summary
 
-RampTime is the onboarding agent for the Product Marketing OS. It teaches every new hire the company, the market and their role, from the same Hivemind sources that feed the Competitive Intel Tracker, Pricing Lab, GTM Simulator and the rest. After every launch, it checks the whole curriculum against what changed, drafts the edits for each module's owner, and sends a "what changed" lesson to everyone already on the team.
+RampTime is the onboarding agent for the Product Marketing OS. Chloe, its onboarding assistant, delivers the course in Slack, and new hires practice on synthetic buyers that get harder as they progress. It teaches every new hire the company, the market and their role, from the same Hivemind sources that feed the Competitive Intel Tracker, Pricing Lab, GTM Simulator and the rest. After every launch, it checks the whole curriculum against what changed, drafts the edits for each module's owner, and sends a "what changed" lesson to everyone already on the team.
 
 ## Problem
 
@@ -114,6 +114,33 @@ RampTime is a Hivemind consumer with its own context pack:
 
 It reads personas (which also define the role-play buyers), messaging pillars, pricing, competitors, win/loss findings and documents. It writes back two signals: unanswered questions, as candidate objections or gaps, and role-play findings, such as which openers fail with which persona.
 
+## Chloe, the onboarding assistant
+
+Chloe delivers the curriculum where new hires already work: a Slack DM.
+
+- **Welcome.** On day one she introduces herself, the path, the manager and the buddy.
+- **Daily drops.** At 9:00 AM on workdays she sends the next modules on the path, two a day at most. Reading comes as a card with the summary; videos come with a player and the transcript.
+- **Quizzes in the thread.** After each module she asks its quiz questions as buttons. A wrong answer shows a retry; passing marks the module done, which updates the homepage, the manager's view and certification.
+- **Nudges.** After three days on one module she offers a five-minute version or the buddy. After five, she tells the manager.
+- **Launch heads-ups.** The day after a launch, anyone who had already finished an affected module gets what's changing, a refresher question, and the edits highlighted in each module until the owners approve them.
+- **Questions.** New hires ask her anything. She answers only from the approved curriculum for their role, cites the modules, and logs what she can't answer as a gap.
+
+Chloe's schedule and rules are set by PMM. In production she runs as a Slack app: scheduled messages, Block Kit buttons for quizzes, and an events endpoint for replies.
+
+## New hire homepage
+
+Each new hire gets a homepage with their progress, the next module, the latest from Chloe, their certification gates, their buyer difficulty level, every module on their path grouped by section, and their manager, buddy and Chloe. Everything Chloe sends is also here, so nothing lives only in Slack.
+
+## Synthetic buyers
+
+Buyers are the people new hires practice on.
+
+- **Built on personas.** Each buyer is tied to a Hivemind persona, so pains and buying criteria update when the persona does.
+- **Personality.** PMM sets four sliders (patience, skepticism, talkativeness, warmth), a few lines of quirks, the buyer's situation and their first line on the call.
+- **Difficulty ladder.** Five levels: Warm-up, Realistic, Skeptical, Competitive, Boardroom. PMM sets what each level does and when it unlocks: at a share of the path, or after the core or role certification. New hires can call any unlocked level; certification calls need level 3 or higher.
+- **Scenarios.** Each buyer has an open call with a goal set by the caller's role, and some have a certification scenario with hidden information that good discovery uncovers.
+- **Grading** scores the rep's skill against the current curriculum and tells the grader the difficulty level, so a good rep isn't failed for a level-5 buyer who said no.
+
 ## Ask and gaps
 
 New hires ask anything. RampTime answers only from the approved curriculum for their role, cites the modules, and says plainly when it doesn't know. Unanswered questions become gaps: counted, deduplicated, and routed to the owner of the module where the answer belongs. Closing a gap means adding the answer to the curriculum.
@@ -134,14 +161,14 @@ The demo loads Google Analytics (measurement ID G-BYF2QH090L) and sends events f
 
 ## Architecture
 
-- **Demo:** a React app (Vite) on GitHub Pages, sharing the GTM Simulator's design system and the project ribbon. Data lives in `app/public/data/ramptime.json`, and Acme Corp matches the Hivemind demo.
-- **Live mode:** the browser calls the Claude API with the user's own key for Ask, buyer replies, grading and launch reviews. The key never leaves the browser except to api.anthropic.com.
+- **Demo:** a React app (Vite) on GitHub Pages, with a "Viewing as" switch between the PMM lead and each new hire, sharing the GTM Simulator's design system and the project ribbon. Data lives in `app/public/data/ramptime.json`, and Acme Corp matches the Hivemind demo.
+- **Live mode:** the browser calls the Claude API with the user's own key for Chloe's answers, buyer replies, grading and launch reviews. The key never leaves the browser except to api.anthropic.com.
 - **Production:** modules as Markdown with frontmatter in a repo or CMS, the Hivemind MCP server for context packs and launch events, CRM and HRIS connectors for ramp metrics, and Slack for "what changed" lessons and owner approvals.
 
 ## Roadmap
 
-1. **v1 (this demo):** curriculum, paths, certification, practice, Ask, launch reviews, gaps.
-2. **v2:** subscribe to Hivemind launch events; Slack approvals for owners; "what changed" lessons delivered in Slack.
+1. **v1 (this demo):** curriculum, paths, certification, Chloe in Slack, the new hire homepage, synthetic buyers with personalities and difficulty, Ask, launch reviews, gaps.
+2. **v2:** Chloe as a real Slack app; subscribe to Hivemind launch events; Slack approvals for module owners.
 3. **v3:** CRM-linked ramp metrics; manager digests; gaps pushed back to Hivemind as objections.
 4. **v4:** call review: grade real recorded calls against the curriculum, not just role-plays.
 

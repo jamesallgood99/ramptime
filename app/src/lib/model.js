@@ -61,3 +61,39 @@ export function personView(data, p, launches) {
 export const roleLabel = (data, id) => data.roles.find((r) => r.id === id)?.label ?? id;
 export const roleShort = (data, id) => data.roles.find((r) => r.id === id)?.short ?? id;
 export const moduleById = (data, id) => data.modules.find((m) => m.id === id);
+
+/** Difficulty levels a person has unlocked, from their path progress and certifications. */
+export function unlockedLevels(ladder, person) {
+  if (!person) return ladder.map((l) => l.level); // PMM view: every level
+  const certPassed = (which) => person.certs.some((c) => (which === 'core' ? c.id === 'core' : c.id !== 'core') && c.passed);
+  return ladder.filter((l) => (l.unlock.cert ? certPassed(l.unlock.cert) : person.pct >= (l.unlock.progress ?? 0))).map((l) => l.level);
+}
+
+export function unlockText(ladder, level) {
+  const l = ladder.find((x) => x.level === level);
+  if (!l) return '';
+  if (l.unlock.cert === 'core') return 'Unlocks when you pass the core certification';
+  if (l.unlock.cert === 'role') return 'Unlocks when you pass your role certification';
+  return l.unlock.progress ? `Unlocks at ${Math.round(l.unlock.progress * 100)}% of your path` : 'Open from day one';
+}
+
+const ROLE_GOALS = {
+  sdr: 'Book a 30-minute meeting that includes the economic buyer.',
+  ae: 'Get agreement to a tailored demo with the CFO in the room.',
+  am: 'Agree to an expansion conversation before renewal.',
+  cs: 'Agree a concrete path to full adoption this month.',
+  all: 'Find the pain and agree a concrete next step.',
+};
+
+/** The scenarios a buyer can be called in: certification scenarios first, then an open call. */
+export function scenariosFor(data, buyer, role) {
+  const cert = data.scenarios.filter((s) => s.buyer === buyer.id);
+  const open = {
+    id: `open-${buyer.id}`, role: role ?? 'all', buyer: buyer.id, open: true,
+    title: `Open call with ${buyer.name.split(' ')[0]}`,
+    setup: `${buyer.company}: ${buyer.about}.`,
+    goal: ROLE_GOALS[role ?? 'all'],
+    hidden: buyer.quirks,
+  };
+  return [...cert, open];
+}

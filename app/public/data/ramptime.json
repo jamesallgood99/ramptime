@@ -1118,7 +1118,8 @@
         "sdr-prospecting"
       ],
       "roleplay": "cfo-cold-call",
-      "pass": 75
+      "pass": 75,
+      "roleplay_level": 3
     },
     {
       "id": "ae",
@@ -1131,7 +1132,8 @@
         "roadmap"
       ],
       "roleplay": "controller-northpeak",
-      "pass": 75
+      "pass": 75,
+      "roleplay_level": 3
     },
     {
       "id": "am",
@@ -1143,7 +1145,8 @@
         "roadmap"
       ],
       "roleplay": "ap-upsell",
-      "pass": 75
+      "pass": 75,
+      "roleplay_level": 3
     },
     {
       "id": "cs",
@@ -1154,7 +1157,8 @@
         "roadmap"
       ],
       "roleplay": "cio-security",
-      "pass": 75
+      "pass": 75,
+      "roleplay_level": 3
     }
   ],
   "launches": [
@@ -1692,7 +1696,7 @@
       "role": "sdr",
       "persona": "cfo",
       "title": "Cold call: CFO on per-invoice pricing",
-      "buyer": "Renee Walsh, CFO at Brookfield Components, a 600-person manufacturer",
+      "buyer": "renee",
       "setup": "Brookfield pays Paystream per invoice, about 1,800 invoices a month. Renee picked up because she's waiting on another call. You have two minutes to earn a meeting.",
       "goal": "Book a 30-minute meeting with Renee and her Controller.",
       "hidden": "Her Q3 AP bill jumped after Paystream's price increase and she's annoyed about it, but she won't say so unless asked about cost at quarter end. She dislikes vague ROI talk."
@@ -1702,7 +1706,7 @@
       "role": "ae",
       "persona": "controller",
       "title": "Discovery: Controller weighing NorthPeak's AP module",
-      "buyer": "Omar Haddad, Controller at Lakeview Distribution, 900 employees",
+      "buyer": "omar",
       "setup": "Lakeview runs NorthPeak ERP and just heard NorthPeak has its own AP module. Omar took the call to compare.",
       "goal": "Uncover the matching pain and get Omar to bring the CFO to a demo.",
       "hidden": "His team spends about 8 hours a week on manual matching, and 30% of invoices arrive as scanned paper. He hasn't checked whether NorthPeak's module reads them."
@@ -1712,7 +1716,7 @@
       "role": "am",
       "persona": "ap-manager",
       "title": "Expansion: AP Manager hitting the Core limit",
-      "buyer": "Kim Tran, AP Manager at Fernwood Retail",
+      "buyer": "kim",
       "setup": "Fernwood is on Core and processed 940 invoices last month, up from 610 in June. The renewal is in four months.",
       "goal": "Get agreement to a Pro conversation with the Controller before renewal.",
       "hidden": "Kim worries about a budget fight. She'd champion Pro if she could show fewer vendor calls."
@@ -1722,7 +1726,7 @@
       "role": "cs",
       "persona": "cio",
       "title": "Onboarding: CIO blocking go-live on security",
-      "buyer": "Daniel Ruiz, CIO at Summit Freight Group",
+      "buyer": "daniel",
       "setup": "Summit signed three weeks ago. Go-live is stalled because Daniel's team wants SCIM before granting access.",
       "goal": "Agree a path to go-live this month without promising a roadmap date.",
       "hidden": "He'd accept SSO now with a manual provisioning process, if someone owns the user list."
@@ -1820,7 +1824,9 @@
         }
       ],
       "verdict": "Pass threshold is 75. One more run, opening with overage risk."
-    }
+    },
+    "level": 3,
+    "buyer": "renee"
   },
   "ask_demo": [
     {
@@ -1912,5 +1918,191 @@
         "Vendor consolidation"
       ]
     }
-  }
+  },
+  "chloe": {
+    "name": "Chloe",
+    "title": "Onboarding assistant",
+    "workspace": "Acme Corp",
+    "channel": "Direct message",
+    "cadence": {
+      "send_time": "9:00 AM",
+      "modules_per_day": 2,
+      "quiz_after_each": true,
+      "nudge_after_days": 3,
+      "weekends": false
+    },
+    "rules": [
+      "Sends each hire's next modules at 9:00 AM on workdays, two a day at most.",
+      "Quizzes in the thread after every module. A module counts as done when the quiz is passed.",
+      "Nudges after three days on one module, and tells the manager after five.",
+      "The day after a launch, tells everyone who had already finished an affected module what's changing, with a refresher question, and highlights the edits in each module until the owners approve them.",
+      "Answers questions only from the approved curriculum, and logs what she can't answer as a gap."
+    ]
+  },
+  "traits": [
+    {
+      "id": "patience",
+      "label": "Patience",
+      "low": "Cuts you off",
+      "high": "Lets you finish"
+    },
+    {
+      "id": "skepticism",
+      "label": "Skepticism",
+      "low": "Takes you at your word",
+      "high": "Wants proof for everything"
+    },
+    {
+      "id": "talkativeness",
+      "label": "Talkativeness",
+      "low": "One-word answers",
+      "high": "Tells stories"
+    },
+    {
+      "id": "warmth",
+      "label": "Warmth",
+      "low": "Cold",
+      "high": "Friendly"
+    }
+  ],
+  "buyers": [
+    {
+      "id": "renee",
+      "name": "Renee Walsh",
+      "title": "CFO",
+      "company": "Brookfield Components",
+      "about": "600-person manufacturer, pays Paystream per invoice at about 1,800 invoices a month",
+      "persona": "cfo",
+      "traits": {
+        "patience": 25,
+        "skepticism": 70,
+        "talkativeness": 30,
+        "warmth": 35
+      },
+      "quirks": "Blunt and numbers-first. Hangs up on vague ROI talk. Respects reps who ask about her quarter-end bill.",
+      "opener": "I've got about a minute. What is this?"
+    },
+    {
+      "id": "gloria",
+      "name": "Gloria Asante",
+      "title": "CFO",
+      "company": "Meridian Dental Group",
+      "about": "400-person dental services group, AP on spreadsheets and email",
+      "persona": "cfo",
+      "traits": {
+        "patience": 75,
+        "skepticism": 45,
+        "talkativeness": 80,
+        "warmth": 80
+      },
+      "quirks": "Warm and chatty. Still shaken by an audit finding on approvals last spring. Needs a reason to move this quarter rather than next year.",
+      "opener": "Oh hi, sure, I have a few minutes. What's this about?"
+    },
+    {
+      "id": "omar",
+      "name": "Omar Haddad",
+      "title": "Controller",
+      "company": "Lakeview Distribution",
+      "about": "900-person distributor on NorthPeak ERP, weighing NorthPeak's new AP module",
+      "persona": "controller",
+      "traits": {
+        "patience": 60,
+        "skepticism": 65,
+        "talkativeness": 50,
+        "warmth": 50
+      },
+      "quirks": "Analytical and detail-obsessed. Asks how matching handles partial receipts. Won't bring the CFO in until he's sure.",
+      "opener": "Thanks for making time. I'm comparing options, so walk me through how you're different."
+    },
+    {
+      "id": "tess",
+      "name": "Tess Morgan",
+      "title": "Controller",
+      "company": "Ironbridge Construction",
+      "about": "1,100-person contractor, burned by a 7-month Tallyline implementation at her last company",
+      "persona": "controller",
+      "traits": {
+        "patience": 45,
+        "skepticism": 85,
+        "talkativeness": 55,
+        "warmth": 40
+      },
+      "quirks": "Distrusts every implementation promise. Asks who exactly does the work in week one.",
+      "opener": "Before you start, I've heard 'live in weeks' before. Convince me."
+    },
+    {
+      "id": "kim",
+      "name": "Kim Tran",
+      "title": "AP Manager",
+      "company": "Fernwood Retail",
+      "about": "Existing customer on Core, processing 940 invoices a month and growing",
+      "persona": "ap-manager",
+      "traits": {
+        "patience": 60,
+        "skepticism": 35,
+        "talkativeness": 65,
+        "warmth": 80
+      },
+      "quirks": "Friendly, overworked and conflict-averse. Worries about a budget fight with her Controller.",
+      "opener": "Hey! Good timing, it's been a crazy month."
+    },
+    {
+      "id": "daniel",
+      "name": "Daniel Ruiz",
+      "title": "CIO",
+      "company": "Summit Freight Group",
+      "about": "Signed three weeks ago; go-live stalled on security review",
+      "persona": "cio",
+      "traits": {
+        "patience": 40,
+        "skepticism": 80,
+        "talkativeness": 25,
+        "warmth": 30
+      },
+      "quirks": "Guarded and process-driven. Says no first. Respects anyone who names an owner and a date.",
+      "opener": "I have fifteen minutes. My team's position hasn't changed."
+    }
+  ],
+  "difficulty": [
+    {
+      "level": 1,
+      "name": "Warm-up",
+      "unlock": {
+        "progress": 0
+      },
+      "behavior": "Friendly and patient. Shares pain as soon as asked. Raises at most one easy objection. Agrees to a next step if asked clearly."
+    },
+    {
+      "level": 2,
+      "name": "Realistic",
+      "unlock": {
+        "progress": 0.35
+      },
+      "behavior": "Busy but fair. Shares pain only after a good question. Raises one or two common objections for this persona."
+    },
+    {
+      "level": 3,
+      "name": "Skeptical",
+      "unlock": {
+        "progress": 0.6
+      },
+      "behavior": "Doubts claims and asks for proof. Raises two or three objections, including price. Gets short with a rep who pitches before asking anything."
+    },
+    {
+      "level": 4,
+      "name": "Competitive",
+      "unlock": {
+        "cert": "core"
+      },
+      "behavior": "Is evaluating a named competitor and quotes their price. Pushes hard on cost and switching risk. Needs a reason to act this quarter."
+    },
+    {
+      "level": 5,
+      "name": "Boardroom",
+      "unlock": {
+        "cert": "role"
+      },
+      "behavior": "Short on time and interrupts. Brings up an internal blocker, like another stakeholder or a budget freeze. Only agrees to a next step that includes the economic buyer."
+    }
+  ]
 }

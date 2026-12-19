@@ -14,8 +14,8 @@ function IntroVisual({ t }) {
   const modes = [
     ['book', 'Curriculum', 'Founder story to battlecards'],
     ['people', 'People', 'Every hire’s path and gates'],
-    ['talk', 'Practice', 'Role-play with AI buyers'],
-    ['ask', 'Ask', 'Answers only from the curriculum'],
+    ['talk', 'Buyers', 'Calls that get harder as you learn'],
+    ['ask', 'Chloe', 'Lessons and quizzes in Slack'],
     ['launch', 'Launches', 'Each launch updates the course'],
     ['gap', 'Gaps', 'What it couldn’t answer'],
   ];
@@ -113,8 +113,8 @@ export default function Tour({ facts, onGo }) {
     const lp = launchProgress(t.launch);
     return [
       { intro: true, kicker: 'Product tour', title: 'Onboard every new hire on the Product Marketing OS', body: `RampTime teaches the company, the market and each role, from the same Hivemind sources every other tool reads. The demo onboards ${t.people} new hires at ${t.company}, a fictional AP automation company. When a launch changes the story, the curriculum changes with it.`, Visual: IntroVisual, view: 'overview' },
-      { kicker: 'Feature 1 of 4', title: 'One path per role, with gates', body: `Everyone takes the core modules: founder story, industry history, personas, product/market fit and how we market. Then SDRs, AEs, AMs and CS each get their own track. Certification needs the quizzes and, for customer-facing roles, a graded role-play.`, Visual: PathVisual, view: 'people' },
-      { kicker: 'Feature 2 of 4', title: 'Practice on AI buyers built from your personas', body: `Each role certifies against a buyer built from the Hivemind personas. The grade checks the current curriculum, so this SDR lost points for opening with close speed after the CFO launch made predictable cost the lead.`, Visual: PracticeVisual, view: 'practice' },
+      { kicker: 'Feature 1 of 4', title: 'Chloe runs the course in Slack', body: `Everyone takes the core modules, then a track for their role. Chloe, the onboarding assistant, messages each new hire in Slack with what to read and watch next, quizzes them in the thread, and nudges them when they're stuck. Switch “Viewing as” to any new hire to see their homepage and their thread.`, Visual: PathVisual, view: 'chloe' },
+      { kicker: 'Feature 2 of 4', title: 'Sales calls with buyers who have a personality', body: `Every buyer is built from a Hivemind persona, with a personality you set: patience, skepticism, talkativeness, warmth and quirks. They get harder as the course goes on, from a friendly warm-up to a boardroom call. The grade checks the current curriculum, so this SDR lost points for opening with close speed after the CFO launch.`, Visual: PracticeVisual, view: 'buyers' },
       { kicker: 'Feature 3 of 4', title: 'Every launch updates the curriculum', body: `When ${t.launch.name.toLowerCase()} shipped, RampTime checked every lesson, quiz answer and exec video against it and drafted ${lp.total} edits for their owners. The launch stays open until they're approved, and current staff get a “what changed” lesson.`, Visual: LaunchVisual, view: 'launches' },
       { kicker: 'Feature 4 of 4', title: 'What it can’t answer becomes the to-do list', body: 'RampTime answers only from the approved curriculum. When it can’t, it says so and logs the question for the module’s owner. What new hires ask this week is what prospects will ask them next.', Visual: GapsVisual, view: 'gaps' },
     ];

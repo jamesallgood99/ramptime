@@ -16,8 +16,10 @@ function Sources({ sources, hivemind }) {
   );
 }
 
-function Quiz({ quiz, flagged }) {
+function Quiz({ quiz, flagged, onPassed }) {
   const [picked, setPicked] = useState({});
+  const passed = quiz.every((q, i) => picked[i] === q.answer);
+  React.useEffect(() => { if (passed && Object.keys(picked).length) onPassed?.(); }, [passed]);
   return (
     <div className="quiz">
       {quiz.map((q, i) => {
@@ -27,12 +29,12 @@ function Quiz({ quiz, flagged }) {
             <b>{i + 1}. {q.q}</b>
             <div className="quiz-opts">
               {q.options.map((o, j) => (
-                <button key={j} type="button" disabled={p != null}
+                <button key={j} type="button" disabled={p === q.answer}
                   className={`quiz-opt ${p != null && j === q.answer ? 'right' : ''} ${p === j && j !== q.answer ? 'wrong' : ''}`}
                   onClick={() => setPicked({ ...picked, [i]: j })}>{o}</button>
               ))}
             </div>
-            {p != null && <p className={`quiz-why ${p === q.answer ? 'right' : 'wrong'}`}>{p === q.answer ? 'Right. ' : 'Not quite. '}{q.why}</p>}
+            {p != null && <p className={`quiz-why ${p === q.answer ? 'right' : 'wrong'}`}>{p === q.answer ? `Right. ${q.why}` : 'Not quite. Try again.'}</p>}
           </div>
         );
       })}
@@ -40,7 +42,7 @@ function Quiz({ quiz, flagged }) {
   );
 }
 
-export function ModuleDetail({ data, module: m, pending, onBack, onOpenLaunch }) {
+export function ModuleDetail({ data, module: m, pending, onBack, onOpenLaunch, hire, done, onComplete }) {
   const reviews = pending[m.id] ?? [];
   const flagged = new Set(reviews.map((r) => r.launch.id));
   const isFlag = (x) => x?.flag && flagged.has(x.flag);
@@ -61,7 +63,7 @@ export function ModuleDetail({ data, module: m, pending, onBack, onOpenLaunch })
         </div>
       </div>
 
-      {reviews.length > 0 && (
+      {reviews.length > 0 && !hire && (
         <div className="review-note">
           <div className="row" style={{ justifyContent: 'space-between' }}>
             <b><Icon name="flag" className="i14" /> A launch changed this module. {reviews.length} edit{reviews.length > 1 ? 's are' : ' is'} waiting for {reviews[0].owner}.</b>
@@ -71,6 +73,9 @@ export function ModuleDetail({ data, module: m, pending, onBack, onOpenLaunch })
         </div>
       )}
 
+      {reviews.length > 0 && hire && (
+        <div className="review-note"><b><Icon name="flag" className="i14" /> This module is being updated after a launch.</b><p>The highlighted parts show what's changing, so you learn the new version.</p></div>
+      )}
       <div className="section-head section"><h2>Sources in Hivemind</h2><p>The module is checked against these every time a launch touches them.</p></div>
       <Sources sources={m.sources} hivemind={data.meta.hivemind} />
 
@@ -111,27 +116,36 @@ export function ModuleDetail({ data, module: m, pending, onBack, onOpenLaunch })
       {m.quiz?.length > 0 && (
         <>
           <div className="section-head section"><h2>Check yourself</h2><p>Quiz questions count toward certification.</p></div>
-          <div className="panel"><Quiz quiz={m.quiz} flagged={flagged} /></div>
+          <div className="panel"><Quiz quiz={m.quiz} flagged={flagged} onPassed={hire && !done ? () => onComplete(m.id) : undefined} /></div>
         </>
+      )}
+      {hire && (
+        <div className={`complete-bar ${done ? 'done' : ''}`}>
+          {done
+            ? <><Icon name="check" className="i14" /><b>Done.</b> This module counts toward your path and certification.</>
+            : m.quiz?.length
+              ? <>Pass the quiz above to mark this done, or answer it when Chloe sends it in Slack.</>
+              : <><span>No quiz for this one.</span><button className="btn small primary" onClick={() => onComplete(m.id)}>Mark as done</button></>}
+        </div>
       )}
     </div>
   );
 }
 
-export default function Curriculum({ data, pending, openId, onOpen, onOpenLaunch }) {
-  const [role, setRole] = useState('all');
+export default function Curriculum({ data, pending, openId, onOpen, onOpenLaunch, hire, onComplete }) {
+  const [role, setRole] = useState(hire?.role ?? 'all');
   const mods = useMemo(() => data.modules.filter((m) => role === 'all' || m.roles.includes('all') || m.roles.includes(role)), [data, role]);
   const open = openId && data.modules.find((m) => m.id === openId);
-  if (open) return <ModuleDetail data={data} module={open} pending={pending} onBack={() => onOpen(null)} onOpenLaunch={onOpenLaunch} />;
+  if (open) return <ModuleDetail data={data} module={open} pending={pending} onBack={() => onOpen(null)} onOpenLaunch={onOpenLaunch} hire={hire} done={hire?.done.includes(open.id)} onComplete={onComplete} />;
 
   return (
     <>
       <div className="row" style={{ justifyContent: 'space-between', marginBottom: 14 }}>
-        <div className="tabs" role="tablist" aria-label="Path">
+        {hire ? <span className="note">Your {hire.role.toUpperCase()} path: core modules, then your role track</span> : <div className="tabs" role="tablist" aria-label="Path">
           {data.roles.map((r) => (
             <button key={r.id} role="tab" aria-selected={role === r.id} onClick={() => setRole(r.id)}>{r.id === 'all' ? 'All modules' : `${r.label} path`}</button>
           ))}
-        </div>
+        </div>}
         <span className="note">{mods.length} modules · {mods.reduce((s, m) => s + m.minutes, 0)} minutes</span>
       </div>
       {data.sections.map((sec) => {
@@ -149,7 +163,7 @@ export default function Curriculum({ data, pending, openId, onOpen, onOpenLaunch
                     <b>{m.title}</b>
                     <small>{m.summary}</small>
                     <span className="module-foot">
-                      {pr ? <span className="chip flagged">In launch review</span> : <span className="chip current">Current</span>}
+                      {hire ? (hire.done.includes(m.id) ? <span className="chip current">Done</span> : <span className="chip neutral">To do</span>) : pr ? <span className="chip flagged">In launch review</span> : <span className="chip current">Current</span>}
                       {m.restricted && <span className="chip neutral">Restricted</span>}
                       {!m.roles.includes('all') && <span className="chip neutral">{m.roles.map((r) => roleShort(data, r)).join(' · ')}</span>}
                       <span className="owner">{m.owner}</span>

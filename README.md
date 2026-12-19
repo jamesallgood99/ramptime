@@ -3,9 +3,12 @@
 **The onboarding agent for the Product Marketing OS.**
 
 RampTime teaches every new hire the company, the market and their role, from the same
-[Hivemind](https://github.com/jamesallgood99/hivemind) sources every other tool reads. After every
-launch, it checks the whole curriculum against what changed, drafts the edits for each module's owner,
-and tells the people already on the team what changed.
+[Hivemind](https://github.com/jamesallgood99/hivemind) sources every other tool reads. Chloe, the
+onboarding assistant, runs the course in Slack: she sends each hire what to read and watch next,
+quizzes them in the thread, and answers their questions. New hires practice sales calls with synthetic
+buyers who have their own personalities and get harder as the course goes on. After every launch,
+RampTime checks the whole curriculum against what changed, drafts the edits for each module's owner,
+and tells the people already on the team.
 
 **[Open the live demo](https://jamesallgood99.github.io/ramptime/)** · Built by
 [James Allgood](https://www.linkedin.com/in/jamesallgood) · [Read the PRD](docs/PRD.md)
@@ -30,12 +33,28 @@ sources, the module goes into review. A launch isn't done until its curriculum i
 Built on the same design system as the [GTM Simulator](https://jamesallgood99.github.io/gtm-simulator/),
 with the same project ribbon and a guided tour on first visit.
 
+Use **Viewing as** at the top of the sidebar to switch between the PMM lead's view and any new hire's.
+
+**As a new hire**
+
+| View | What it shows |
+| --- | --- |
+| **Home** | Progress, what's next, the latest from Chloe, certification gates, buyer difficulty level, and your manager and buddy |
+| **Chloe** | The Slack DM with Chloe: welcome, each module as it's sent, videos, quizzes you answer in the thread, a launch heads-up with a refresher question, nudges when you're stuck, and answers to your questions. Pass a quiz and your progress updates everywhere |
+| **My content** | Every module on your path, with videos, transcripts and quizzes |
+| **Buyers** | Sales calls with synthetic buyers. Pick a buyer, a scenario and any difficulty level you've unlocked, then get graded |
+
+Progress you make as a new hire is saved in your browser. **Reset demo progress** clears it.
+
+**As the PMM lead**
+
 | View | What it shows |
 | --- | --- |
 | **Overview** | New hires ramping, modules waiting on a launch review, ramp time before and after, and who needs attention |
 | **Curriculum** | 19 modules: founder story, industry history, personas, product/market fit, how we market, product demo, battlecards, pricing, proof, handoffs and roadmap, plus SDR, AE, AM and CS tracks. Exec videos (CEO, CTO, Head of People) come with timestamped transcripts |
 | **People** | Each new hire's path, certification gates, role-play score, ramp milestones, and refreshers owed after a launch |
-| **Practice** | Role-play against AI buyers built from the Hivemind personas, graded on discovery, persona fit, objections, approved claims and next step |
+| **Chloe** | Her rules and schedule, and a preview of any new hire's thread |
+| **Buyers** | Six synthetic buyers built from the Hivemind personas. Edit each one's personality (patience, skepticism, talkativeness, warmth), quirks and first line, and set the five-level difficulty ladder: what each level does and when it unlocks |
 | **Ask** | Answers only from the approved curriculum for your role, with the modules cited. When it doesn't know, it says so and logs a gap |
 | **Launches** | The launch-triggered review: proposed edits with before and after, owner approval, a ready check, and the "what changed" lesson for current staff |
 | **Gaps** | Every question RampTime couldn't answer, counted and routed to the module's owner |
@@ -51,6 +70,26 @@ pillar order, the ROI case and a line in the CEO's founder video. Two are approv
 waiting on their owners, so those modules show the current text with the proposed change beside it.
 Five people who were already certified owe a refresher. An SDR's role-play lost points for opening a
 CFO call with close speed.
+
+## Buyers, personalities and difficulty
+
+Every buyer starts from a Hivemind persona (CFO, Controller, AP Manager, CIO), so their pains and
+buying criteria stay current. On top of that, each one has a personality: four sliders and a few
+lines of quirks, like a CFO who hangs up on vague ROI talk or a Controller burned by a seven-month
+implementation.
+
+Difficulty rises as the course goes on:
+
+| Level | Name | Unlocks | How the buyer behaves |
+| --- | --- | --- | --- |
+| 1 | Warm-up | Day one | Friendly, shares pain when asked, one easy objection |
+| 2 | Realistic | 35% of the path | Shares pain only after a good question, one or two objections |
+| 3 | Skeptical | 60% of the path | Asks for proof, two or three objections including price |
+| 4 | Competitive | Core certification | Quotes a competitor's price, pushes on switching risk |
+| 5 | Boardroom | Role certification | Interrupts, raises an internal blocker, wants the economic buyer in the next step |
+
+Certification calls have to be run at level 3 or higher. Grading scores the rep's skill against the
+current curriculum, not whether a level-5 buyer said yes.
 
 ## How the launch review works
 
@@ -73,15 +112,15 @@ npm install
 npm run dev
 ```
 
-It opens on demo data, so it works without an API key. To run Ask, Practice and launch reviews live,
+It opens on demo data, so it works without an API key. To talk to Chloe, call buyers and run launch reviews live,
 open **Settings** and paste a [Claude API key](https://console.anthropic.com). The key stays in your
 browser and goes only to `api.anthropic.com`.
 
 **Deploy your own copy:** fork the repo, then go to **Settings → Pages** and set the source to
 **GitHub Actions**. The included workflow publishes the app on every push to `main`.
 
-The page loads Google Analytics and sends events for tab views, questions asked, role-play grades and
-launch reviews. Change or remove the tag in `app/index.html`.
+The page loads Google Analytics and sends events for tab views, switching views, completed modules,
+questions to Chloe, call grades and launch reviews. Change or remove the tag in `app/index.html`.
 
 ## Make it yours
 
@@ -90,7 +129,9 @@ Everything lives in `app/public/data/ramptime.json`:
 - **`modules`**: your curriculum. Give each one an owner and the `sources` it depends on.
 - **`certifications`**: the gates for each role, with pass marks and role-play scenarios.
 - **`launches`**: your launches, with the docs and claims each one changed.
-- **`scenarios`** and **`personas`**: role-play buyers, built from your persona docs.
+- **`buyers`**, **`traits`** and **`difficulty`**: your synthetic buyers, their personalities and the difficulty ladder.
+- **`scenarios`** and **`personas`**: certification calls, and the persona data buyers are built on.
+- **`chloe`**: her schedule and rules.
 - **`people`**, **`ramp`**, **`gaps`**: your cohort, ramp metrics and unanswered questions.
 
 ## Repo layout
@@ -99,7 +140,8 @@ Everything lives in `app/public/data/ramptime.json`:
 docs/PRD.md                 the product requirements
 app/                        the React app (Vite)
   public/data/ramptime.json the demo curriculum, launches, people and gaps
-  src/lib/agent.js          the prompts: Ask, buyer replies, grading, launch review
+  src/lib/agent.js          the prompts: Chloe and Ask, buyer replies, grading, launch review
+  src/lib/chloe.js          builds each new hire's Slack thread from their path and progress
   src/lib/model.js          review state, paths, refreshers and progress
   src/components/           one file per view, plus the tour
 ```

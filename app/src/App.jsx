@@ -2,14 +2,17 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Overview from './components/Overview.jsx';
 import Curriculum from './components/Curriculum.jsx';
 import People from './components/People.jsx';
-import Practice from './components/Practice.jsx';
+import Buyers from './components/Buyers.jsx';
+import HireHome from './components/HireHome.jsx';
+import ChloeSlack, { ChloeAdmin } from './components/Slack.jsx';
 import Ask from './components/Ask.jsx';
 import Launches from './components/Launches.jsx';
 import Gaps from './components/Gaps.jsx';
 import Tour from './components/Tour.jsx';
 import { SettingsDialog, LaunchDialog } from './components/Dialogs.jsx';
 import { Icon } from './components/ui.jsx';
-import { pendingByModule, personView, roleLabel, launchStatus } from './lib/model.js';
+import { pendingByModule, personView, roleLabel, launchStatus, unlockedLevels } from './lib/model.js';
+import { buildThread } from './lib/chloe.js';
 import { runAsk, runBuyerReply, runGrade, runLaunchReview } from './lib/agent.js';
 
 const REPO_URL = 'https://github.com/jamesallgood99/ramptime';
@@ -19,12 +22,22 @@ const NAV = [
   { group: 'Learn', items: [
     { id: 'curriculum', label: 'Curriculum', hint: 'modules', icon: 'book' },
     { id: 'people', label: 'People', hint: 'paths', icon: 'people' },
-    { id: 'practice', label: 'Practice', hint: 'role-play', icon: 'talk' },
-    { id: 'ask', label: 'Ask', hint: 'Q&A', icon: 'ask' },
+    { id: 'chloe', label: 'Chloe', hint: 'in Slack', icon: 'ask' },
+    { id: 'buyers', label: 'Buyers', hint: 'calls', icon: 'talk' },
+    { id: 'ask', label: 'Ask', hint: 'Q&A', icon: 'check' },
   ] },
   { group: 'Keep it current', items: [
     { id: 'launches', label: 'Launches', hint: 'reviews', icon: 'launch' },
     { id: 'gaps', label: 'Gaps', hint: 'unanswered', icon: 'gap' },
+  ] },
+];
+
+const HIRE_NAV = [
+  { group: 'My onboarding', items: [
+    { id: 'home', label: 'Home', icon: 'home' },
+    { id: 'chloe', label: 'Chloe', hint: 'in Slack', icon: 'ask' },
+    { id: 'content', label: 'My content', hint: 'path', icon: 'book' },
+    { id: 'buyers', label: 'Buyers', hint: 'calls', icon: 'talk' },
   ] },
 ];
 
@@ -51,20 +64,27 @@ export default function App() {
   const [gaps, setGaps] = useState([]);
   const [askHistory, setAskHistory] = useState([]);
   const [settings, setSettings] = useState(loadSettings);
-  const [view, setView] = useState('overview');
+  const [view, setView] = useState(() => (store.get('rt.viewAs', 'pmm') === 'pmm' ? 'overview' : 'home'));
   const [openModule, setOpenModule] = useState(null);
   const [openPerson, setOpenPerson] = useState(null);
   const [openLaunch, setOpenLaunch] = useState(null);
   const [busy, setBusy] = useState(false);
-  const [progress, setProgress] = useState(null);
+  const [status, setStatus] = useState(null);
   const [error, setError] = useState('');
   const [dialog, setDialog] = useState(null);
+  const [viewAs, setViewAs] = useState(() => store.get('rt.viewAs', 'pmm'));
+  const [progress, setProgressState] = useState(() => store.get('rt.progress', {}));
+  const [replies, setReplies] = useState({});
+  const [buyers, setBuyers] = useState(null);
+  const [ladder, setLadder] = useState(null);
+  const [callBuyer, setCallBuyer] = useState(null);
+  const [chloePreview, setChloePreview] = useState('p3');
   const abortRef = useRef(null);
 
   useEffect(() => {
     fetch('./data/ramptime.json')
       .then((r) => { if (!r.ok) throw new Error(); return r.json(); })
-      .then((d) => { setData(d); setLaunches(d.launches); setGaps(d.gaps); })
+      .then((d) => { setData(d); setLaunches(d.launches); setGaps(d.gaps); setBuyers(store.get('rt.buyers', null) ?? d.buyers); setLadder(store.get('rt.ladder', null) ?? d.difficulty); })
       .catch(() => setLoadError('Could not load data/ramptime.json.'));
   }, []);
 
@@ -72,7 +92,14 @@ export default function App() {
 
   const live = Boolean(settings.apiKey);
   const pending = useMemo(() => pendingByModule(launches), [launches]);
-  const people = useMemo(() => (data ? data.people.map((p) => personView(data, p, launches)) : []), [data, launches]);
+  // Progress a visitor makes while viewing as a new hire is saved in this browser and merged over the demo data.
+  const people = useMemo(() => (data ? data.people.map((p) => {
+    const extra = progress[p.id] ?? [];
+    return personView(data, { ...p, done: [...p.done, ...extra.filter((id) => !p.done.includes(id))] }, launches);
+  }) : []), [data, launches, progress]);
+  const hire = viewAs !== 'pmm' ? people.find((p) => p.id === viewAs) : null;
+  const liveData = useMemo(() => (data && buyers && ladder ? { ...data, buyers, difficulty: ladder } : data), [data, buyers, ladder]);
+  const threadFor = (person) => person && buildThread({ data, person, launches, sessionDone: progress[person.id] ?? [], replies: replies[person.id] ?? [] });
   const facts = useMemo(() => {
     if (!data) return null;
     const p = personView(data, data.people.find((x) => x.id === 'p3'), data.launches);
@@ -84,7 +111,36 @@ export default function App() {
     };
   }, [data]);
 
-  const go = (v) => { setView(v); setOpenModule(null); setOpenPerson(null); setOpenLaunch(null); window.scrollTo?.(0, 0); };
+  const setProgress = (next) => { setProgressState(next); store.set('rt.progress', next); };
+  const complete = (pid, mid) => {
+    const p = people.find((x) => x.id === pid);
+    if (!p || p.done.includes(mid)) return;
+    track('module_complete', { module: mid });
+    setProgress({ ...progress, [pid]: [...(progress[pid] ?? []), mid] });
+  };
+  const switchView = (v) => { setViewAs(v); store.set('rt.viewAs', v); setView(v === 'pmm' ? 'overview' : 'home'); setOpenModule(null); setOpenPerson(null); setOpenLaunch(null); setCallBuyer(null); track('view_as', { as: v === 'pmm' ? 'pmm' : 'new_hire' }); };
+  const saveBuyer = (b) => { const next = buyers.map((x) => (x.id === b.id ? b : x)); setBuyers(next); store.set('rt.buyers', next); };
+  const saveLadder = (l) => { setLadder(l); store.set('rt.ladder', l); };
+  const resetDemo = () => { ['rt.progress', 'rt.buyers', 'rt.ladder'].forEach((k) => store.del(k)); setProgressState({}); setBuyers(data.buyers); setLadder(data.difficulty); setReplies({}); };
+
+  const chloeReply = async (person, q) => {
+    const add = (m) => setReplies((r) => ({ ...r, [person.id]: [...(r[person.id] ?? []), m] }));
+    add({ from: 'me', kind: 'text', text: q });
+    track('chloe_question', { role: person.role });
+    if (!live) {
+      const hit = data.ask_demo.find((x) => x.q === q);
+      const gap = hit?.gap && gaps.find((g) => g.id === hit.gap);
+      if (gap) setGaps((gs) => gs.map((g) => (g.id === hit.gap ? { ...g, asked: g.asked + 1 } : g)));
+      add({ from: 'chloe', kind: 'answer', text: hit ? hit.a : 'Add a Claude API key in Settings and I can answer anything from your curriculum. In demo mode I only know the sample questions.', cites: hit?.cites ?? [], gap: Boolean(gap), owner: gap?.owner });
+      return;
+    }
+    const res = await guard(null, (signal) => runAsk({ settings, data, role: person.role, question: q, signal, name: data.chloe.name }));
+    if (!res) return;
+    const owner = res.answered ? null : logGap(person.role, q, res.suggested_module).owner;
+    add({ from: 'chloe', kind: 'answer', text: res.answer, cites: res.cites, gap: !res.answered, owner });
+  };
+
+  const go = (v) => { setView(v); setOpenModule(null); setOpenPerson(null); setOpenLaunch(null); setCallBuyer(null); window.scrollTo?.(0, 0); };
   const toModule = (id) => { setView('curriculum'); setOpenModule(id); window.scrollTo?.(0, 0); };
   const toLaunch = (id) => { setView('launches'); setOpenLaunch(id); window.scrollTo?.(0, 0); };
   const toPerson = (id) => { setView('people'); setOpenPerson(id); window.scrollTo?.(0, 0); };
@@ -103,8 +159,8 @@ export default function App() {
     setBusy(true);
     const ctrl = new AbortController();
     abortRef.current = ctrl;
-    if (label) setProgress({ label });
-    try { return await fn(ctrl.signal); } catch (e) { if (e.name !== 'AbortError') setError(e.message); return null; } finally { setBusy(false); setProgress(null); }
+    if (label) setStatus({ label });
+    try { return await fn(ctrl.signal); } catch (e) { if (e.name !== 'AbortError') setError(e.message); return null; } finally { setBusy(false); setStatus(null); }
   }
 
   const logGap = (role, q, module) => {
@@ -131,8 +187,8 @@ export default function App() {
     setAskHistory((h) => [...h, { role, q, a: res.answer, cites: res.cites, answered: res.answered, owner }]);
   };
 
-  const buyerReply = (scenario, transcript) => guard(null, (signal) => runBuyerReply({ settings, data, scenario, transcript, signal }));
-  const grade = (scenario, transcript) => { track('grade_roleplay', { scenario: scenario.id }); return guard('Grading the role-play', (signal) => runGrade({ settings, data, scenario, transcript, signal })); };
+  const buyerReply = (buyer, scenario, level, transcript) => guard(null, (signal) => runBuyerReply({ settings, data: liveData, buyer, scenario, level, transcript, signal }));
+  const grade = (scenario, level, transcript) => { track('grade_roleplay', { scenario: scenario.id, level }); return guard('Grading the call', (signal) => runGrade({ settings, data: liveData, scenario, level, transcript, signal })); };
 
   const setReview = (rid, state) => {
     setLaunches((ls) => ls.map((l) => ({ ...l, reviews: l.reviews.map((r) => (r.id === rid ? { ...r, state } : r)) })));
@@ -162,18 +218,29 @@ export default function App() {
   };
 
   if (loadError) return <div className="main"><div className="banner error">{loadError}</div></div>;
-  if (!data) return <div className="main"><p className="note">Loading…</p></div>;
+  if (!data || !buyers) return <div className="main"><p className="note">Loading…</p></div>;
 
   const inReview = launches.filter((l) => launchStatus(l) === 'review').length;
   const heads = {
     overview: ['RampTime', `Onboarding for ${data.meta.company}, built on the Product Marketing OS. Every new hire learns the company, the market and their role from the same sources every other tool reads, and every launch updates what they learn.`],
     curriculum: ['Curriculum', 'Core modules for everyone, then a track for each role. Each module names its owner and the Hivemind sources it depends on.'],
     people: ['People', 'Every new hire’s path, certification gates and ramp milestones.'],
-    practice: ['Practice', 'Role-play against AI buyers built from the Hivemind personas, then get graded against the current curriculum.'],
+    buyers: ['Buyers', 'Synthetic buyers built from the Hivemind personas. Give each one a personality, and set how hard they get as new hires move through the course.'],
+    chloe: ['Chloe', 'The onboarding assistant. She messages each new hire in Slack with what to read and watch next, quizzes them in the thread, and answers questions from the curriculum.'],
     ask: ['Ask', 'New hires ask anything. RampTime answers from the approved curriculum or says it doesn’t know.'],
     launches: ['Launches', 'After every launch, RampTime checks the whole curriculum against it and drafts the edits. A launch isn’t done until its curriculum is.'],
     gaps: ['Gaps', 'Questions RampTime couldn’t answer, routed to the people who own the answer.'],
   };
+
+  const hireHeads = hire && {
+    home: null,
+    chloe: [`${data.chloe.name}`, 'Your onboarding assistant in Slack. She sends your reading and videos, quizzes you in the thread, and answers questions from the curriculum.'],
+    content: ['My content', 'Everything on your path. Open any module, watch the videos, and pass the quiz to mark it done.'],
+    buyers: ['Buyers', 'Practice sales calls with synthetic buyers. They get harder as you move through the course.'],
+  };
+  const unlocked = unlockedLevels(ladder, hire);
+  const nav = hire ? HIRE_NAV : NAV;
+  const head = hire ? hireHeads[view] : heads[view];
 
   return (
     <div className="shell">
@@ -185,8 +252,17 @@ export default function App() {
           </svg>
           <span className="brand-name">RampTime</span>
         </div>
+        <label className="view-as">
+          <span>Viewing as</span>
+          <select value={viewAs} onChange={(e) => switchView(e.target.value)}>
+            <option value="pmm">PMM lead (admin)</option>
+            <optgroup label="A new hire">
+              {people.map((p) => <option key={p.id} value={p.id}>{p.name}, {p.role.toUpperCase()}</option>)}
+            </optgroup>
+          </select>
+        </label>
         <nav className="nav" aria-label="Main">
-          {NAV.map((g) => (
+          {nav.map((g) => (
             <React.Fragment key={g.group}>
               <div className="nav-group-label">{g.group}</div>
               {g.items.map((it) => (
@@ -198,7 +274,7 @@ export default function App() {
             </React.Fragment>
           ))}
         </nav>
-        <div className="side-card">
+        {!hire && <><div className="side-card">
           <h4>Company</h4>
           <div className="big">{data.meta.company}</div>
           <div className="sub">{data.modules.length} modules, {data.roles.length - 1} role tracks</div>
@@ -207,10 +283,19 @@ export default function App() {
           <h4>Context from</h4>
           <a className="big" href={data.meta.hivemind} target="_blank" rel="noreferrer">Hivemind</a>
           <div className="sub">Personas, messaging, pricing, competitors and launches</div>
-        </div>
+        </div></>}
+        {hire && (
+          <div className="side-card">
+            <h4>Your progress</h4>
+            <div className="big">{hire.complete} of {hire.total} modules</div>
+            <div className="mini-bar" style={{ marginTop: 8 }}><span style={{ width: `${hire.pct * 100}%` }} /></div>
+            <div className="sub">Day {hire.day} · buyer level {Math.max(...unlocked)}</div>
+          </div>
+        )}
         <div className="sidebar-foot">
           <span className={`mode-pill ${live ? 'live' : 'demo'}`}>{live ? `Live: ${settings.model}` : 'Demo data'}</span>
           <button className="btn small" onClick={() => setDialog('settings')}><Icon name="settings" />Settings</button>
+          {Object.keys(progress).length > 0 && <button className="btn small ghost" onClick={resetDemo}>Reset demo progress</button>}
           <a className="btn small ghost" href={REPO_URL} target="_blank" rel="noreferrer"><Icon name="github" />Source and PRD</a>
         </div>
       </aside>
@@ -225,37 +310,49 @@ export default function App() {
         {error && (
           <div className="banner error" role="alert"><span>{error}</span><button className="btn small" onClick={() => setError('')}>Dismiss</button></div>
         )}
-        {progress && (
+        {status && (
           <div className="panel" style={{ marginBottom: 18 }} role="status">
             <div className="row" style={{ justifyContent: 'space-between', marginBottom: 8 }}>
-              <span>{progress.label}…</span>
+              <span>{status.label}…</span>
               <button className="btn small" onClick={() => abortRef.current?.abort()}>Stop</button>
             </div>
             <div className="progress"><span style={{ width: '40%' }} /></div>
           </div>
         )}
 
-        {!(openModule || openPerson || openLaunch) && (
+        {!(openModule || openPerson || openLaunch) && head && (
           <header className="page-head">
-            <div><h1>{heads[view][0]}</h1><p>{heads[view][1]}</p></div>
+            <div><h1>{head[0]}</h1><p>{head[1]}</p></div>
           </header>
         )}
 
-        {view === 'overview' && <Overview data={data} launches={launches} pending={pending} people={people} gaps={gaps} onGo={go} onOpenLaunch={toLaunch} onOpenPerson={toPerson} />}
-        {view === 'curriculum' && <Curriculum data={data} pending={pending} openId={openModule} onOpen={setOpenModule} onOpenLaunch={toLaunch} />}
-        {view === 'people' && <People data={data} people={people} openId={openPerson} onOpen={setOpenPerson} onOpenModule={toModule} onPractice={() => go('practice')} />}
-        {view === 'practice' && <Practice data={data} live={live} busy={busy} demo={data.practice_demo} onReply={buyerReply} onGrade={grade} needKey={needKey} />}
-        {view === 'ask' && <Ask data={data} live={live} busy={busy} history={askHistory} onAsk={ask} onOpenModule={toModule} onGo={go} />}
-        {view === 'launches' && (
+        {hire && view === 'home' && <HireHome data={data} person={hire} pending={pending} thread={threadFor(hire)} ladder={ladder} unlocked={unlocked} buyers={buyers}
+          onGo={go} onOpenModule={(id) => { setView('content'); setOpenModule(id); window.scrollTo?.(0, 0); }} onCallBuyer={(id) => { setCallBuyer(id); setView('buyers'); }} />}
+        {hire && view === 'chloe' && <ChloeSlack data={data} person={hire} thread={threadFor(hire)} live={live} busy={busy}
+          onOpenModule={(id) => { setView('content'); setOpenModule(id); }} onComplete={(mid) => complete(hire.id, mid)} onReply={(q) => chloeReply(hire, q)} />}
+        {hire && view === 'content' && <Curriculum data={data} pending={pending} openId={openModule} onOpen={setOpenModule} onOpenLaunch={toLaunch} hire={hire} onComplete={(mid) => complete(hire.id, mid)} />}
+        {view === 'buyers' && <Buyers key={`${viewAs}-${callBuyer}`} data={liveData} buyers={buyers} ladder={ladder} person={hire} admin={!hire} initialBuyer={callBuyer} live={live} busy={busy}
+          unlocked={unlocked} onSaveBuyer={saveBuyer} onLadder={saveLadder} onReply={buyerReply} onGrade={grade} needKey={needKey} />}
+        {!hire && view === 'chloe' && (() => { const p = people.find((x) => x.id === chloePreview); return (
+          <ChloeAdmin data={data} people={people} selected={chloePreview} onSelect={setChloePreview}>
+            <ChloeSlack data={data} person={p} thread={threadFor(p)} live={live} busy={busy} compact
+              onOpenModule={toModule} onComplete={(mid) => complete(p.id, mid)} onReply={(q) => chloeReply(p, q)} />
+          </ChloeAdmin>); })()}
+
+        {!hire && view === 'overview' && <Overview data={data} launches={launches} pending={pending} people={people} gaps={gaps} onGo={go} onOpenLaunch={toLaunch} onOpenPerson={toPerson} />}
+        {!hire && view === 'curriculum' && <Curriculum data={data} pending={pending} openId={openModule} onOpen={setOpenModule} onOpenLaunch={toLaunch} />}
+        {!hire && view === 'people' && <People data={data} people={people} openId={openPerson} onOpen={setOpenPerson} onOpenModule={toModule} onPractice={() => go('buyers')} />}
+        {!hire && view === 'ask' && <Ask data={data} live={live} busy={busy} history={askHistory} onAsk={ask} onOpenModule={toModule} onGo={go} />}
+        {!hire && view === 'launches' && (
           <Launches data={data} launches={launches} live={live} busy={busy} openId={openLaunch} onOpen={setOpenLaunch}
             onSet={setReview} onOpenModule={toModule} onRunReview={reviewLaunch} onNewLaunch={() => setDialog('launch')} />
         )}
-        {view === 'gaps' && <Gaps data={data} gaps={gaps} onOpenModule={toModule} onSetStatus={(id, status) => setGaps((gs) => gs.map((g) => (g.id === id ? { ...g, status } : g)))} />}
+        {!hire && view === 'gaps' && <Gaps data={data} gaps={gaps} onOpenModule={toModule} onSetStatus={(id, status) => setGaps((gs) => gs.map((g) => (g.id === id ? { ...g, status } : g)))} />}
       </main>
 
       {dialog === 'settings' && <SettingsDialog settings={settings} onSave={saveSettings} onClose={() => setDialog(null)} />}
       {dialog === 'launch' && <LaunchDialog live={live} onSave={newLaunch} onClose={() => setDialog(null)} />}
-      <Tour facts={facts} onGo={go} />
+      <Tour facts={facts} onGo={(v) => { if (viewAs !== 'pmm') { setViewAs('pmm'); store.set('rt.viewAs', 'pmm'); } go(v); }} />
     </div>
   );
 }
