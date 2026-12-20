@@ -149,6 +149,8 @@ export default function App() {
       roles: data.roles.filter((r) => r.id !== 'all').map((r) => r.short),
       person: { ...p, roleLabel: roleLabel(data, p.role) },
       practice: data.practice_demo, launch: data.launches[0], gaps: [...data.gaps].sort((a, b) => b.asked - a.asked),
+      paths: data.paths, buyers: data.buyers,
+      sched: (() => { const raw = data.people.find((x) => x.id === 'p3'); const path = pathFor(data.paths, raw.role); return { path, ...schedule({ path, person: p, completions: demoCompletions(path, raw), today: data.meta.as_of }) }; })(),
     };
   }, [data]);
 

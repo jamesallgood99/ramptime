@@ -263,7 +263,7 @@ export function ChloeAdmin({ data, people, selected, onSelect, children }) {
             <dt>Sends at</dt><dd>{data.chloe.cadence.send_time}, workdays</dd>
             <dt>What she sends</dt><dd>Each step on the hire's path, when its trigger fires</dd>
             <dt>Quizzes</dt><dd>In the thread, with the step's pass mark</dd>
-            <dt>Nudges</dt><dd>After {data.chloe.cadence.nudge_after_days} days on one module</dd>
+            <dt>Nudges</dt><dd>When a step has waited {data.chloe.cadence.nudge_after_days} days</dd>
           </dl>
         </div>
       </div>

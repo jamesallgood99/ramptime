@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from './ui.jsx';
 import { launchProgress } from '../lib/model.js';
+import { typeMeta, triggerText } from '../lib/paths.js';
 
 // Product tour for the public demo, in the same shape as the GTM Simulator's: an intro and the
 // four features worth seeing. Opens on a first visit or with ?tour, and the ribbon button reopens it.
@@ -12,10 +13,10 @@ const markSeen = () => { try { localStorage.setItem(SEEN_KEY, '1'); } catch { /*
 
 function IntroVisual({ t }) {
   const modes = [
-    ['book', 'Curriculum', 'Founder story to battlecards'],
-    ['people', 'People', 'Every hire’s path and gates'],
+    ['layers', 'Path builder', 'A path for each kind of hire'],
+    ['ask', 'Chloe', 'Runs each path in Slack'],
     ['talk', 'Buyers', 'Calls that get harder as you learn'],
-    ['ask', 'Chloe', 'Lessons and quizzes in Slack'],
+    ['people', 'People', 'Every hire’s progress and gates'],
     ['launch', 'Launches', 'Each launch updates the course'],
     ['gap', 'Gaps', 'What it couldn’t answer'],
   ];
@@ -31,21 +32,50 @@ function IntroVisual({ t }) {
   );
 }
 
-function PathVisual({ t }) {
+function BuilderVisual({ t }) {
+  const path = t.paths.find((p) => p.id === 'path-sdr');
+  const show = path.steps.slice(10, 15);
+  const pitch = path.steps.find((s) => s.type === 'pitch' && s.level >= 3);
+  const buyer = t.buyers.find((b) => b.id === pitch.buyer);
   return (
-    <div className="tv-adopt">
-      <div>
-        <span className="tv-label">{t.person.name}, {t.person.roleLabel}, day {t.person.day}</span>
-        {t.person.path.slice(0, 7).map((m) => (
-          <div key={m.id} className="tv-bar"><span>{m.title}</span><span className="tv-bar-track"><span style={{ width: t.person.done.includes(m.id) ? '100%' : '0%' }} /></span><b>{t.person.done.includes(m.id) ? '✓' : ''}</b></div>
+    <div className="tv-builder">
+      <div className="tv-steps">
+        <span className="tv-label">{path.name} path · {path.steps.length} steps</span>
+        {show.map((s) => (
+          <div key={s.id} className="tv-step">
+            <span className={`tl-icon sm t-${s.type}`}><Icon name={typeMeta(s.type).icon} /></span>
+            <span><small>{triggerText(s, path.steps)}</small><b>{path.steps.indexOf(s) + 1}. {s.title}</b></span>
+          </div>
         ))}
       </div>
-      <div className="tv-curves">
-        <span className="tv-label">Gates</span>
-        {t.person.certs.map((c) => (
-          <div key={c.id} className={`tv-curve ${c.passed ? 'tv-grow' : ''}`}><span className="tv-curve-name">{c.label}</span><span className="tv-curve-nums">{c.passed ? `Passed with ${c.score}` : `${c.left.length} modules to go${c.roleplay ? ', plus a role-play' : ''}`}</span></div>
-        ))}
+      <div className="tv-briefs">
+        <span className="tv-label">Persona pitch · {buyer.name}, level {pitch.level}</span>
+        <div className="brief-buyer tv-brief"><b><Icon name="lock" className="i12" />For the buyer only</b><span>{pitch.buyer_brief.split('. ').slice(0, 2).join('. ')}.</span></div>
+        <div className="brief-hire tv-brief"><b><Icon name="people" className="i12" />For the new hire</b><span>{pitch.hire_brief}</span></div>
       </div>
+    </div>
+  );
+}
+
+function ChloeVisual({ t }) {
+  const done = t.sched.steps.filter((s) => s.status === 'done').slice(-2);
+  const live = t.sched.next;
+  const buyer = live && t.buyers.find((b) => b.id === live.buyer);
+  return (
+    <div className="tv-slack">
+      <div className="tv-slack-head"><span className="slack-av chloe tiny">C</span><b>Chloe</b><span>DM with {t.person.name}</span></div>
+      {done.map((s) => <div key={s.id} className="tv-slack-line"><Icon name="check" className="i12" />Step {s.n} done: {s.title}</div>)}
+      {live && (
+        <div className="tv-slack-msg">
+          <p>Time to practice, {t.person.name.split(' ')[0]}:</p>
+          <div className="slack-card"><div className="slack-card-body">
+            <b>Practice call: {live.title}</b>
+            <span>{buyer?.name}, {buyer?.title} · level {live.level}</span>
+            <span className="slack-brief">{live.hire_brief}</span>
+          </div><div className="slack-btns"><span className="slack-btn primary">Start the call</span></div></div>
+        </div>
+      )}
+      <div className="tv-slack-line muted">Next: {t.sched.steps.find((s) => s.status !== 'done' && s.id !== live?.id)?.title} · {triggerText(t.sched.steps.find((s) => s.status !== 'done' && s.id !== live?.id), t.sched.path.steps)}</div>
     </div>
   );
 }
@@ -112,11 +142,12 @@ export default function Tour({ facts, onGo }) {
     const t = facts;
     const lp = launchProgress(t.launch);
     return [
-      { intro: true, kicker: 'Product tour', title: 'Onboard every new hire on the Product Marketing OS', body: `RampTime teaches the company, the market and each role, from the same Hivemind sources every other tool reads. The demo onboards ${t.people} new hires at ${t.company}, a fictional AP automation company. When a launch changes the story, the curriculum changes with it.`, Visual: IntroVisual, view: 'overview' },
-      { kicker: 'Feature 1 of 4', title: 'Build a path, and Chloe runs it in Slack', body: `PMM builds a path for each kind of hire in the path builder: content, videos, Drive documents, quizzes and persona pitches, each sent after a delay or when an earlier step is done. Chloe, the onboarding assistant, sends each step in Slack as it unlocks and quizzes them in the thread. Switch “Viewing as” to any new hire to see their homepage and their thread.`, Visual: PathVisual, view: 'chloe' },
-      { kicker: 'Feature 2 of 4', title: 'Sales calls with buyers who have a personality', body: `Every buyer is built from a Hivemind persona, with a personality you set: patience, skepticism, talkativeness, warmth and quirks. They get harder as the course goes on, from a friendly warm-up to a boardroom call. The grade checks the current curriculum, so this SDR lost points for opening with close speed after the CFO launch.`, Visual: PracticeVisual, view: 'buyers' },
-      { kicker: 'Feature 3 of 4', title: 'Every launch updates the curriculum', body: `When ${t.launch.name.toLowerCase()} shipped, RampTime checked every lesson, quiz answer and exec video against it and drafted ${lp.total} edits for their owners. The launch stays open until they're approved, and current staff get a “what changed” lesson.`, Visual: LaunchVisual, view: 'launches' },
-      { kicker: 'Feature 4 of 4', title: 'What it can’t answer becomes the to-do list', body: 'RampTime answers only from the approved curriculum. When it can’t, it says so and logs the question for the module’s owner. What new hires ask this week is what prospects will ask them next.', Visual: GapsVisual, view: 'gaps' },
+      { intro: true, kicker: 'Product tour', title: 'Onboard every new hire on the Product Marketing OS', body: `RampTime teaches the company, the market and each role, from the same Hivemind sources every other tool reads. PMM builds the paths, and Chloe runs them in Slack. The demo onboards ${t.people} new hires at ${t.company}, a fictional AP automation company. When a launch changes the story, the curriculum changes with it.`, Visual: IntroVisual, view: 'overview' },
+      { kicker: 'Feature 1 of 5', title: 'Build a path for each kind of hire', body: `The path builder has one path for each group: non-sales, AEs, CSMs and AMs, and SDRs and BDRs. Every step is content, a video from Vimeo or Google Drive, a Drive document, a quiz or a persona pitch, and goes out a set number of days after the start date or when an earlier step is done. A persona pitch has two briefs: one for the buyer, which the new hire never sees, and one for the new hire.`, Visual: BuilderVisual, view: 'builder' },
+      { kicker: 'Feature 2 of 5', title: 'Chloe runs the path in Slack', body: `Chloe, the onboarding assistant, sends each step in Slack the moment its trigger fires: reading, videos, documents, quizzes she grades in the thread, and practice calls with only the new hire's brief. ${t.person.name} is ${t.sched.done} steps into her ${t.sched.total}-step path. Switch “Viewing as” to any new hire to see their homepage and their thread.`, Visual: ChloeVisual, view: 'chloe' },
+      { kicker: 'Feature 3 of 5', title: 'Sales calls with buyers who have a personality', body: `Every buyer is built from a Hivemind persona, with a personality you set: patience, skepticism, talkativeness, warmth and quirks. They get harder as the course goes on, from a friendly warm-up to a boardroom call. The grade checks the current curriculum, so this SDR lost points for opening with close speed after the CFO launch.`, Visual: PracticeVisual, view: 'buyers' },
+      { kicker: 'Feature 4 of 5', title: 'Every launch updates the curriculum', body: `When ${t.launch.name.toLowerCase()} shipped, RampTime checked every lesson, quiz answer and exec video against it and drafted ${lp.total} edits for their owners. The launch stays open until they're approved, and current staff get a “what changed” lesson.`, Visual: LaunchVisual, view: 'launches' },
+      { kicker: 'Feature 5 of 5', title: 'What it can’t answer becomes the to-do list', body: 'RampTime answers only from the approved curriculum. When it can’t, it says so and logs the question for the module’s owner. What new hires ask this week is what prospects will ask them next.', Visual: GapsVisual, view: 'gaps' },
     ];
   }, [facts]);
 
