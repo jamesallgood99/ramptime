@@ -92,7 +92,7 @@ export function scenariosFor(data, buyer, role) {
     id: `open-${buyer.id}`, role: role ?? 'all', buyer: buyer.id, open: true,
     title: `Open call with ${buyer.name.split(' ')[0]}`,
     setup: `${buyer.company}: ${buyer.about}.`,
-    goal: ROLE_GOALS[role ?? 'all'],
+    goal: ROLE_GOALS[role] ?? ROLE_GOALS.all,
     hidden: buyer.quirks,
   };
   return [...cert, open];

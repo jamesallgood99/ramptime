@@ -1,6 +1,8 @@
 import React from 'react';
 import { Avatar, Icon } from './ui.jsx';
-import { roleLabel, roleShort, fmtDate, unlockText } from '../lib/model.js';
+import { roleLabel, fmtDate, unlockText } from '../lib/model.js';
+import { typeMeta } from '../lib/paths.js';
+import { StepStatus } from './StepView.jsx';
 
 function Ring({ pct }) {
   const r = 34;
@@ -14,41 +16,47 @@ function Ring({ pct }) {
   );
 }
 
-export default function HireHome({ data, person: p, pending, thread, ladder, unlocked, buyers, onGo, onOpenModule, onCallBuyer }) {
+export default function HireHome({ data, person: p, path, sched, thread, ladder, unlocked, buyers, onGo, onOpenStep, onCallBuyer }) {
   const first = p.name.split(' ')[0];
-  const done = new Set(p.done);
+  const next = sched.next;
   const latest = [...thread].reverse().find((m) => m.from === 'chloe' && m.kind !== 'quiz-result');
   const maxLevel = Math.max(...unlocked);
-  const preview = latest?.kind === 'module'
-    ? `${latest.live ? 'Next up' : 'Sent'}: ${latest.module.title}`
-    : latest?.kind === 'launch' ? `What changed: ${latest.launch.name}` : latest?.kind === 'nudge' ? `Checking in on ${latest.module.title}` : latest?.text;
+  const preview = latest?.kind === 'step'
+    ? `${latest.live ? 'Ready for you' : 'Sent'}: ${latest.step.title}`
+    : latest?.kind === 'launch' ? `What changed: ${latest.launch.name}` : latest?.kind === 'nudge' ? `Checking in on ${latest.step.title}` : latest?.text;
 
   return (
     <>
       <div className="hire-hero panel">
         <Avatar name={p.name} size="lg" />
         <div style={{ flex: 1 }}>
-          <span className="eyebrow">{roleLabel(data, p.role)} · day {p.day} of 90</span>
+          <span className="eyebrow">{p.title ?? roleLabel(data, p.role)} · day {p.day} of 90 · {path?.name} path</span>
           <h2 className="brief-name">Welcome back, {first}</h2>
           <p className="note">Started {fmtDate(p.start)} · manager {p.manager} · buddy {p.buddy}</p>
         </div>
-        <div className="hire-ring"><Ring pct={p.pct} /><div><b>{Math.round(p.pct * 100)}%</b><span>{p.complete} of {p.total} modules</span></div></div>
+        <div className="hire-ring"><Ring pct={sched.pct} /><div><b>{Math.round(sched.pct * 100)}%</b><span>{sched.done} of {sched.total} steps</span></div></div>
       </div>
 
       <div className="hire-cards section">
         <button className="panel hire-card chloe-card" onClick={() => onGo('chloe')}>
           <span className="eyebrow"><span className="slack-av chloe tiny">C</span>{data.chloe.name} in Slack</span>
           <b>{preview}</b>
-          <small>Your reading, videos and quizzes come from {data.chloe.name}. Answer her quizzes in Slack and your progress updates here.</small>
+          <small>Your steps come from {data.chloe.name} in Slack as they unlock. Finish them there or here; your progress is the same.</small>
           <span className="toggle-link">Open the thread →</span>
         </button>
-        {p.next && (
-          <button className="panel hire-card" onClick={() => onOpenModule(p.next.id)}>
-            <span className="eyebrow">Up next · {p.next.format} · {p.next.minutes} min</span>
-            <b>{p.next.title}</b>
-            <small>{p.next.summary}</small>
+        {next ? (
+          <button className="panel hire-card" onClick={() => onOpenStep(next.id)}>
+            <span className="eyebrow">Ready now · step {next.n} · {typeMeta(next.type).label}</span>
+            <b>{next.title}</b>
+            <small>{next.type === 'pitch' ? next.hire_brief : next.note || next.body || (next.type === 'quiz' ? `${next.questions.length} questions, pass mark ${next.pass}%.` : '')}</small>
             <span className="toggle-link">Start →</span>
           </button>
+        ) : (
+          <div className="panel hire-card">
+            <span className="eyebrow">Up next</span>
+            <b>{sched.done === sched.total ? 'Path complete' : "You're caught up"}</b>
+            <small>{sched.steps.find((x) => x.status === 'scheduled') ? `The next step arrives ${fmtDate(sched.steps.find((x) => x.status === 'scheduled').release)}.` : 'Chloe will message you when something new is ready.'}</small>
+          </div>
         )}
         <button className="panel hire-card" onClick={() => onGo('buyers')}>
           <span className="eyebrow">Buyer difficulty</span>
@@ -60,30 +68,19 @@ export default function HireHome({ data, person: p, pending, thread, ladder, unl
 
       <div className="two-col section">
         <div>
-          <div className="section-head"><h2>Your content</h2><p>{p.complete} of {p.total} done</p></div>
-          {data.sections.map((sec) => {
-            const list = p.path.filter((m) => m.section === sec);
-            if (!list.length) return null;
-            return (
-              <div key={sec} className="hire-sec">
-                <div className="nav-group-label" style={{ padding: '4px 2px' }}>{sec}</div>
-                <div className="panel path">
-                  {list.map((m) => {
-                    const isDone = done.has(m.id);
-                    return (
-                      <button key={m.id} className={`path-row ${isDone ? 'done' : ''} ${p.next?.id === m.id ? 'next' : ''}`} onClick={() => onOpenModule(m.id)}>
-                        <span className="path-mark">{isDone ? <Icon name="check" /> : null}</span>
-                        <span className="path-title">{m.title}<small>{m.video ? `Video with ${m.video.who.split(',')[0]} · ` : ''}{m.format} · {m.minutes} min</small></span>
-                        {p.recert.includes(m.id) && <span className="chip flagged">Refresher</span>}
-                        {pending[m.id] && !p.recert.includes(m.id) && <span className="chip flagged">Being updated</span>}
-                        {p.next?.id === m.id && <span className="chip src-a">Up next</span>}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          })}
+          <div className="section-head"><h2>Your path</h2><p>{sched.done} of {sched.total} steps done</p></div>
+          <ol className="panel path hire-steps">
+            {sched.steps.map((st) => (
+              <li key={st.id}>
+                <button className={`path-row ${st.status === 'done' ? 'done' : ''} ${st.status === 'available' ? 'next' : ''} ${st.status === 'waiting' || st.status === 'scheduled' ? 'later' : ''}`} onClick={() => onOpenStep(st.id)}>
+                  <span className={`tl-icon sm t-${st.type}`}><Icon name={typeMeta(st.type).icon} /></span>
+                  <span className="path-title">{st.n}. {st.title}<small>{typeMeta(st.type).label}{st.type === 'pitch' ? ` · ${buyers.find((b) => b.id === st.buyer)?.name}, level ${st.level}` : ''}</small></span>
+                  {p.recert.includes(st.module) && <span className="chip flagged">Refresher</span>}
+                  <StepStatus s={st} />
+                </button>
+              </li>
+            ))}
+          </ol>
         </div>
         <div>
           <div className="section-head"><h2>Certification gates</h2></div>
@@ -117,7 +114,7 @@ export default function HireHome({ data, person: p, pending, thread, ladder, unl
           </div>
         </div>
       </div>
-      <p className="note section">{roleShort(data, p.role)} path: core modules for everyone, then your role track. Everything here comes from the same sources the rest of the company uses, and it changes when a launch does.</p>
+      <p className="note section">{path?.description}</p>
     </>
   );
 }

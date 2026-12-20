@@ -32,6 +32,11 @@
       "id": "cs",
       "label": "Customer Success",
       "short": "CS"
+    },
+    {
+      "id": "team",
+      "label": "Non-sales team",
+      "short": "Team"
     }
   ],
   "sections": [
@@ -1571,6 +1576,24 @@
       "certs": {},
       "roleplay": null,
       "milestones": {}
+    },
+    {
+      "id": "p7",
+      "name": "Mei Lin",
+      "role": "team",
+      "title": "Product designer",
+      "manager": "Ravi Patel",
+      "buddy": "Elena Brooks",
+      "start": "2026-12-09",
+      "done": [
+        "how-we-work",
+        "founder-story",
+        "what-we-do",
+        "industry-history"
+      ],
+      "certs": {},
+      "roleplay": null,
+      "milestones": {}
     }
   ],
   "ramp": {
@@ -1932,10 +1955,11 @@
       "weekends": false
     },
     "rules": [
-      "Sends each hire's next modules at 9:00 AM on workdays, two a day at most.",
-      "Quizzes in the thread after every module. A module counts as done when the quiz is passed.",
-      "Nudges after three days on one module, and tells the manager after five.",
-      "The day after a launch, tells everyone who had already finished an affected module what's changing, with a refresher question, and highlights the edits in each module until the owners approve them.",
+      "Sends each step on a new hire's path the moment its trigger fires: a set number of days after their start date, or when an earlier step is done.",
+      "Quizzes in the thread. A step with a quiz counts as done when the quiz is passed.",
+      "Sends persona pitches with only the new hire's brief. The buyer's instructions stay hidden.",
+      "Nudges when a step has waited three days, and offers the hire's buddy.",
+      "The day after a launch, tells everyone who had already finished an affected module what's changing, with a refresher question.",
       "Answers questions only from the approved curriculum, and logs what she can't answer as a gap."
     ]
   },
@@ -2103,6 +2127,905 @@
         "cert": "role"
       },
       "behavior": "Short on time and interrupts. Brings up an internal blocker, like another stakeholder or a budget freeze. Only agrees to a next step that includes the economic buyer."
+    }
+  ],
+  "paths": [
+    {
+      "id": "path-team",
+      "name": "Company foundations",
+      "audience": "Non-sales employees: product, engineering, finance, operations and People",
+      "roles": [
+        "team"
+      ],
+      "description": "Everything a non-sales hire needs to explain Acme with confidence: the founder story, the market, our customers and the product. Ends with a friendly two-minute pitch.",
+      "owner": "PMM lead",
+      "steps": [
+        {
+          "id": "t1",
+          "title": "Welcome: your first 90 days",
+          "type": "video",
+          "trigger": {
+            "kind": "delay",
+            "days": 0
+          },
+          "module": "how-we-work",
+          "url": "",
+          "presenter": "Elena Brooks, Head of People",
+          "length": "8:15",
+          "note": "Elena Brooks, Head of People, on the values, the 30/60/90 plan, your onboarding buddy and who to ask for what."
+        },
+        {
+          "id": "t2",
+          "title": "Why Acme exists, from Maya",
+          "type": "video",
+          "trigger": {
+            "kind": "completed",
+            "step": "t1",
+            "days": 0
+          },
+          "module": "founder-story",
+          "url": "",
+          "presenter": "Maya Chen, CEO and co-founder",
+          "length": "6:40",
+          "note": "Maya Chen ran month-end close at a mid-sized manufacturer and spent the last week of every month chasing paper invoices. She and Ravi Patel started Acme in 2019 to make that week disappear."
+        },
+        {
+          "id": "t3",
+          "title": "The People handbook",
+          "type": "document",
+          "trigger": {
+            "kind": "delay",
+            "days": 1
+          },
+          "url": "https://docs.google.com/document/d/acme-people-handbook/edit",
+          "note": "Skim the benefits, time off and expenses sections. Bookmark it; you'll come back to it.",
+          "demo_link": true
+        },
+        {
+          "id": "t4",
+          "title": "What Acme does, and what we don't",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "t2",
+            "days": 0
+          },
+          "module": "what-we-do",
+          "body": "Acme Ledger automates accounts payable for mid-market finance teams: capture, matching, approvals and payments in one platform, priced as a platform fee."
+        },
+        {
+          "id": "t5",
+          "title": "A short history of AP automation",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "t4",
+            "days": 2
+          },
+          "module": "industry-history",
+          "body": "From paper and checks to OCR, cloud AP, and now ERP vendors bundling AP into their suites. Where the market came from explains every objection you'll hear."
+        },
+        {
+          "id": "t6",
+          "title": "Who we sell to: the four personas",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "t5",
+            "days": 0
+          },
+          "module": "personas",
+          "body": "The CFO signs, the Controller champions, the AP Manager lives in the product, and in enterprise deals the CIO can veto."
+        },
+        {
+          "id": "t7",
+          "title": "See the product with Ravi",
+          "type": "video",
+          "trigger": {
+            "kind": "completed",
+            "step": "t6",
+            "days": 1
+          },
+          "module": "product-demo",
+          "url": "",
+          "presenter": "Ravi Patel, CTO and co-founder",
+          "length": "11:20",
+          "note": "Ravi Patel, CTO, walks through the product, then you run the standard demo in the sandbox: an invoice from capture to payment."
+        },
+        {
+          "id": "t8",
+          "title": "The messaging framework, in slides",
+          "type": "document",
+          "trigger": {
+            "kind": "completed",
+            "step": "t7",
+            "days": 0
+          },
+          "url": "https://docs.google.com/presentation/d/acme-messaging-framework/edit",
+          "note": "Read the four pillars and their proof points. This is how we talk about Acme everywhere, including in hiring and support.",
+          "demo_link": true
+        },
+        {
+          "id": "t9",
+          "title": "Foundations check",
+          "type": "quiz",
+          "trigger": {
+            "kind": "completed",
+            "step": "t8",
+            "days": 0
+          },
+          "questions": [
+            {
+              "q": "What job did Maya Chen hold before founding Acme?",
+              "options": [
+                "Controller at a manufacturer",
+                "AP software engineer",
+                "Partner at an audit firm"
+              ],
+              "answer": 0,
+              "why": "She ran month-end close as a controller for nine years."
+            },
+            {
+              "q": "Which of these does Acme Ledger not do?",
+              "options": [
+                "3-way matching",
+                "Expense reports",
+                "Global payments"
+              ],
+              "answer": 1,
+              "why": "Expenses are out of scope. Point those buyers to a spend partner like Brightwire."
+            },
+            {
+              "q": "What is the CFO's top buying criterion today?",
+              "options": [
+                "Close speed",
+                "Predictable total cost",
+                "API depth"
+              ],
+              "answer": 1,
+              "why": "CFO persona v3 (Dec 10) moved budget predictability ahead of close speed.",
+              "flag": "launch-cfo"
+            },
+            {
+              "q": "Why do buyers fear per-invoice pricing?",
+              "options": [
+                "It's hard to forecast and spikes at quarter end",
+                "It requires an annual contract",
+                "It doesn't include OCR"
+              ],
+              "answer": 0,
+              "why": "Volume spikes at quarter end raise the bill when cash is tightest."
+            }
+          ],
+          "pass": 75
+        },
+        {
+          "id": "t10",
+          "title": "Explain Acme at a dinner party",
+          "type": "pitch",
+          "trigger": {
+            "kind": "completed",
+            "step": "t9",
+            "days": 0
+          },
+          "buyer": "gloria",
+          "level": 1,
+          "hire_brief": "You're at a dinner party. Gloria, a CFO, asks what your company does. Explain Acme and why it matters to finance teams in under two minutes, without jargon.",
+          "buyer_brief": "You're at a neighbor's dinner party, not shopping for software. Be warm and curious. Ask one follow-up: how is this different from what your ERP already does? If the answer is clear, say you'd mention it to your Controller.",
+          "goal": "Explain Acme clearly enough that Gloria would repeat it to her Controller.",
+          "pass": 65
+        }
+      ]
+    },
+    {
+      "id": "path-sdr",
+      "name": "SDR and BDR",
+      "audience": "Sales and business development reps",
+      "roles": [
+        "sdr"
+      ],
+      "description": "Core foundations, then personas, pricing and prospecting, two practice calls that get harder, and handoffs to the AE.",
+      "owner": "SDR enablement",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "Welcome: your first 90 days",
+          "type": "video",
+          "trigger": {
+            "kind": "delay",
+            "days": 0
+          },
+          "module": "how-we-work",
+          "url": "",
+          "presenter": "Elena Brooks, Head of People",
+          "length": "8:15",
+          "note": "Elena Brooks, Head of People, on the values, the 30/60/90 plan, your onboarding buddy and who to ask for what."
+        },
+        {
+          "id": "s2",
+          "title": "Why Acme exists, from Maya",
+          "type": "video",
+          "trigger": {
+            "kind": "completed",
+            "step": "s1",
+            "days": 0
+          },
+          "module": "founder-story",
+          "url": "",
+          "presenter": "Maya Chen, CEO and co-founder",
+          "length": "6:40",
+          "note": "Maya Chen ran month-end close at a mid-sized manufacturer and spent the last week of every month chasing paper invoices. She and Ravi Patel started Acme in 2019 to make that week disappear."
+        },
+        {
+          "id": "s3",
+          "title": "What Acme does, and what we don't",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "s2",
+            "days": 0
+          },
+          "module": "what-we-do",
+          "body": "Acme Ledger automates accounts payable for mid-market finance teams: capture, matching, approvals and payments in one platform, priced as a platform fee."
+        },
+        {
+          "id": "s4",
+          "title": "Who we sell to: the four personas",
+          "type": "content",
+          "trigger": {
+            "kind": "delay",
+            "days": 1
+          },
+          "module": "personas",
+          "body": "The CFO signs, the Controller champions, the AP Manager lives in the product, and in enterprise deals the CIO can veto."
+        },
+        {
+          "id": "s5",
+          "title": "Product/market fit: where we win and where we don't",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "s4",
+            "days": 0
+          },
+          "module": "pmf",
+          "body": "We win mid-market deals on speed to go live and matching accuracy. We lose small deals on price and some enterprise deals to bundled ERP modules."
+        },
+        {
+          "id": "s6",
+          "title": "How we market: pillars and proof",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "s5",
+            "days": 0
+          },
+          "module": "messaging",
+          "body": "Four pillars, each with one approved proof point. Use the proof as written. If you can't back a claim, don't make it."
+        },
+        {
+          "id": "s7",
+          "title": "Claims we can make, and claims we can't",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "s6",
+            "days": 0
+          },
+          "module": "claims-rules",
+          "body": "Finance buyers check numbers. A claim we can't prove costs more trust than it wins."
+        },
+        {
+          "id": "s8",
+          "title": "See the product with Ravi",
+          "type": "video",
+          "trigger": {
+            "kind": "delay",
+            "days": 3
+          },
+          "module": "product-demo",
+          "url": "",
+          "presenter": "Ravi Patel, CTO and co-founder",
+          "length": "11:20",
+          "note": "Ravi Patel, CTO, walks through the product, then you run the standard demo in the sandbox: an invoice from capture to payment."
+        },
+        {
+          "id": "s9",
+          "title": "Competitive landscape and battlecards",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "s8",
+            "days": 0
+          },
+          "module": "competitive",
+          "body": "Paystream is the closest rival, Ledgerly wins small deals on price, Tallyline is the enterprise incumbent, and NorthPeak is both our top integration and, since November, a competitor."
+        },
+        {
+          "id": "s10",
+          "title": "Core certification quiz",
+          "type": "quiz",
+          "trigger": {
+            "kind": "completed",
+            "step": "s9",
+            "days": 0
+          },
+          "questions": [
+            {
+              "q": "What is the CFO's top buying criterion today?",
+              "options": [
+                "Close speed",
+                "Predictable total cost",
+                "API depth"
+              ],
+              "answer": 1,
+              "why": "CFO persona v3 (Dec 10) moved budget predictability ahead of close speed.",
+              "flag": "launch-cfo"
+            },
+            {
+              "q": "Which loss reason do buyers rarely state but often mean?",
+              "options": [
+                "Price",
+                "Implementation fear",
+                "Missing features"
+              ],
+              "answer": 1,
+              "why": "Win/loss interviews found implementation fear in 38% of losses, against 9% in CRM."
+            },
+            {
+              "q": "What backs the 'cut close by 4 days' claim?",
+              "options": [
+                "One flagship customer",
+                "The median across 38 customers",
+                "An analyst estimate"
+              ],
+              "answer": 1,
+              "why": "Always cite it as a median across 38 customers from the 2026 benchmark."
+            },
+            {
+              "q": "A prospect asks if Acme is cheaper than Ledgerly. What do you say?",
+              "options": [
+                "Yes, always",
+                "Compare total cost at their volume, without claiming we're cheaper",
+                "Quote the Starter plan price"
+              ],
+              "answer": 1,
+              "why": "'Cheaper than Ledgerly' isn't approved, and the Starter plan isn't launched."
+            },
+            {
+              "q": "A Controller says NorthPeak's AP module makes Acme redundant. Best first move?",
+              "options": [
+                "Say NorthPeak is bad software",
+                "Ask how they capture invoices today, then show OCR and matching",
+                "Offer a discount"
+              ],
+              "answer": 1,
+              "why": "The module has no OCR. Let the gap show itself, and keep the partnership intact."
+            }
+          ],
+          "pass": 80
+        },
+        {
+          "id": "s11",
+          "title": "Pricing, packaging and discount rules",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "s10",
+            "days": 0
+          },
+          "module": "pricing",
+          "body": "Two plans on a flat platform fee: Core at $1,500 a month up to 1,000 invoices, Pro at $3,500 a month up to 4,000. Discounts above 15% go to deal desk."
+        },
+        {
+          "id": "s12",
+          "title": "SDR sequence templates",
+          "type": "document",
+          "trigger": {
+            "kind": "completed",
+            "step": "s11",
+            "days": 0
+          },
+          "url": "https://docs.google.com/document/d/acme-sdr-sequences/edit",
+          "note": "Copy the CFO and Controller sequences into your outreach tool. Don't edit the claims; personalize the first line.",
+          "demo_link": true
+        },
+        {
+          "id": "s13",
+          "title": "Prospecting by persona",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "s12",
+            "days": 0
+          },
+          "module": "sdr-prospecting",
+          "body": "Openers, sequences and call scripts for each persona, then a cold-call role-play with an AI CFO."
+        },
+        {
+          "id": "s14",
+          "title": "Warm-up call with a friendly CFO",
+          "type": "pitch",
+          "trigger": {
+            "kind": "completed",
+            "step": "s13",
+            "days": 0
+          },
+          "buyer": "gloria",
+          "level": 1,
+          "hire_brief": "Cold call Gloria Asante, CFO at Meridian Dental Group. Find out how her team handles AP today and book a 30-minute meeting.",
+          "buyer_brief": "You're open to a call. If the rep asks about approvals, mention last spring's audit finding. Agree to a meeting if the rep asks for a specific time.",
+          "goal": "Book a 30-minute meeting with a specific time.",
+          "pass": 65
+        },
+        {
+          "id": "s15",
+          "title": "Certification call: per-invoice pricing",
+          "type": "pitch",
+          "trigger": {
+            "kind": "completed",
+            "step": "s14",
+            "days": 2
+          },
+          "buyer": "renee",
+          "level": 3,
+          "hire_brief": "Cold call Renee Walsh, CFO at Brookfield Components. Her team pays Paystream per invoice. Earn a 30-minute meeting with Renee and her Controller.",
+          "buyer_brief": "Your Q3 AP bill jumped after Paystream's price increase and you're annoyed, but don't say so unless the rep asks about cost at quarter end. You dislike vague ROI talk. Only agree to a meeting if the rep found the quarter-end pain and asks for a specific time with your Controller.",
+          "goal": "Book a meeting that includes the Controller.",
+          "pass": 75
+        },
+        {
+          "id": "s16",
+          "title": "Proof library: stories, benchmarks and best calls",
+          "type": "content",
+          "trigger": {
+            "kind": "delay",
+            "days": 10
+          },
+          "module": "proof-library",
+          "body": "Approved customer stories by industry, the 2026 benchmark, and the five Gong calls every rep should hear."
+        },
+        {
+          "id": "s17",
+          "title": "Handing off to the AE",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "s16",
+            "days": 0
+          },
+          "module": "journey",
+          "body": "SDR to AE to CS to AM. What each handoff must include, and what good looks like in the CRM."
+        }
+      ]
+    },
+    {
+      "id": "path-customer",
+      "name": "AE, AM and CS",
+      "audience": "Account executives, account managers and customer success reps",
+      "roles": [
+        "ae",
+        "am",
+        "cs"
+      ],
+      "description": "One shared path for everyone who owns a customer conversation. Core foundations and certification, then a role track and a certification call for each role.",
+      "owner": "Sales enablement",
+      "steps": [
+        {
+          "id": "c1",
+          "title": "Welcome: your first 90 days",
+          "type": "video",
+          "trigger": {
+            "kind": "delay",
+            "days": 0
+          },
+          "module": "how-we-work",
+          "url": "",
+          "presenter": "Elena Brooks, Head of People",
+          "length": "8:15",
+          "note": "Elena Brooks, Head of People, on the values, the 30/60/90 plan, your onboarding buddy and who to ask for what."
+        },
+        {
+          "id": "c2",
+          "title": "Why Acme exists, from Maya",
+          "type": "video",
+          "trigger": {
+            "kind": "completed",
+            "step": "c1",
+            "days": 0
+          },
+          "module": "founder-story",
+          "url": "",
+          "presenter": "Maya Chen, CEO and co-founder",
+          "length": "6:40",
+          "note": "Maya Chen ran month-end close at a mid-sized manufacturer and spent the last week of every month chasing paper invoices. She and Ravi Patel started Acme in 2019 to make that week disappear."
+        },
+        {
+          "id": "c3",
+          "title": "What Acme does, and what we don't",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "c2",
+            "days": 0
+          },
+          "module": "what-we-do",
+          "body": "Acme Ledger automates accounts payable for mid-market finance teams: capture, matching, approvals and payments in one platform, priced as a platform fee."
+        },
+        {
+          "id": "c4",
+          "title": "A short history of AP automation",
+          "type": "content",
+          "trigger": {
+            "kind": "delay",
+            "days": 1
+          },
+          "module": "industry-history",
+          "body": "From paper and checks to OCR, cloud AP, and now ERP vendors bundling AP into their suites. Where the market came from explains every objection you'll hear."
+        },
+        {
+          "id": "c5",
+          "title": "Who we sell to: the four personas",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "c4",
+            "days": 0
+          },
+          "module": "personas",
+          "body": "The CFO signs, the Controller champions, the AP Manager lives in the product, and in enterprise deals the CIO can veto."
+        },
+        {
+          "id": "c6",
+          "title": "Product/market fit: where we win and where we don't",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "c5",
+            "days": 0
+          },
+          "module": "pmf",
+          "body": "We win mid-market deals on speed to go live and matching accuracy. We lose small deals on price and some enterprise deals to bundled ERP modules."
+        },
+        {
+          "id": "c7",
+          "title": "How we market: pillars and proof",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "c6",
+            "days": 0
+          },
+          "module": "messaging",
+          "body": "Four pillars, each with one approved proof point. Use the proof as written. If you can't back a claim, don't make it."
+        },
+        {
+          "id": "c8",
+          "title": "Claims we can make, and claims we can't",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "c7",
+            "days": 0
+          },
+          "module": "claims-rules",
+          "body": "Finance buyers check numbers. A claim we can't prove costs more trust than it wins."
+        },
+        {
+          "id": "c9",
+          "title": "See the product with Ravi",
+          "type": "video",
+          "trigger": {
+            "kind": "delay",
+            "days": 3
+          },
+          "module": "product-demo",
+          "url": "",
+          "presenter": "Ravi Patel, CTO and co-founder",
+          "length": "11:20",
+          "note": "Ravi Patel, CTO, walks through the product, then you run the standard demo in the sandbox: an invoice from capture to payment."
+        },
+        {
+          "id": "c10",
+          "title": "Competitive landscape and battlecards",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "c9",
+            "days": 0
+          },
+          "module": "competitive",
+          "body": "Paystream is the closest rival, Ledgerly wins small deals on price, Tallyline is the enterprise incumbent, and NorthPeak is both our top integration and, since November, a competitor."
+        },
+        {
+          "id": "c11",
+          "title": "Proof library: stories, benchmarks and best calls",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "c10",
+            "days": 0
+          },
+          "module": "proof-library",
+          "body": "Approved customer stories by industry, the 2026 benchmark, and the five Gong calls every rep should hear."
+        },
+        {
+          "id": "c12",
+          "title": "The customer journey and handoffs",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "c11",
+            "days": 0
+          },
+          "module": "journey",
+          "body": "SDR to AE to CS to AM. What each handoff must include, and what good looks like in the CRM."
+        },
+        {
+          "id": "c13",
+          "title": "Core certification quiz",
+          "type": "quiz",
+          "trigger": {
+            "kind": "completed",
+            "step": "c12",
+            "days": 0
+          },
+          "questions": [
+            {
+              "q": "What is the CFO's top buying criterion today?",
+              "options": [
+                "Close speed",
+                "Predictable total cost",
+                "API depth"
+              ],
+              "answer": 1,
+              "why": "CFO persona v3 (Dec 10) moved budget predictability ahead of close speed.",
+              "flag": "launch-cfo"
+            },
+            {
+              "q": "Which loss reason do buyers rarely state but often mean?",
+              "options": [
+                "Price",
+                "Implementation fear",
+                "Missing features"
+              ],
+              "answer": 1,
+              "why": "Win/loss interviews found implementation fear in 38% of losses, against 9% in CRM."
+            },
+            {
+              "q": "What backs the 'cut close by 4 days' claim?",
+              "options": [
+                "One flagship customer",
+                "The median across 38 customers",
+                "An analyst estimate"
+              ],
+              "answer": 1,
+              "why": "Always cite it as a median across 38 customers from the 2026 benchmark."
+            },
+            {
+              "q": "A prospect asks if Acme is cheaper than Ledgerly. What do you say?",
+              "options": [
+                "Yes, always",
+                "Compare total cost at their volume, without claiming we're cheaper",
+                "Quote the Starter plan price"
+              ],
+              "answer": 1,
+              "why": "'Cheaper than Ledgerly' isn't approved, and the Starter plan isn't launched."
+            },
+            {
+              "q": "A Controller says NorthPeak's AP module makes Acme redundant. Best first move?",
+              "options": [
+                "Say NorthPeak is bad software",
+                "Ask how they capture invoices today, then show OCR and matching",
+                "Offer a discount"
+              ],
+              "answer": 1,
+              "why": "The module has no OCR. Let the gap show itself, and keep the partnership intact."
+            },
+            {
+              "q": "What must an AE pass to CS at close?",
+              "options": [
+                "Just the contract",
+                "Go-live date, ERP, approval rules and every commitment",
+                "The SDR's notes"
+              ],
+              "answer": 1,
+              "why": "Every promise made in the deal travels with the account."
+            }
+          ],
+          "pass": 80
+        },
+        {
+          "id": "c14",
+          "title": "Warm-up: the two-minute story",
+          "type": "pitch",
+          "trigger": {
+            "kind": "completed",
+            "step": "c13",
+            "days": 0
+          },
+          "buyer": "gloria",
+          "level": 1,
+          "hire_brief": "Gloria Asante, CFO at Meridian Dental Group, has two minutes between meetings. Tell her what Acme does and why it matters to her team, then ask one good question.",
+          "buyer_brief": "You're friendly and in a hurry. If the rep asks a real question about your team, tell them approvals are your worry since last spring's audit.",
+          "goal": "Tell the story in two minutes and uncover one pain.",
+          "pass": 65
+        },
+        {
+          "id": "c15",
+          "title": "Pricing, packaging and discount rules",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "c14",
+            "days": 0
+          },
+          "module": "pricing",
+          "body": "Two plans on a flat platform fee: Core at $1,500 a month up to 1,000 invoices, Pro at $3,500 a month up to 4,000. Discounts above 15% go to deal desk."
+        },
+        {
+          "id": "c16",
+          "title": "Roadmap: what you can say",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "c15",
+            "days": 0
+          },
+          "module": "roadmap",
+          "body": "Restricted to customer-facing roles under NDA guidance. What's coming in the next two quarters, and the exact words you can use with customers."
+        },
+        {
+          "id": "c17",
+          "title": "ROI calculator",
+          "type": "document",
+          "trigger": {
+            "kind": "completed",
+            "step": "c16",
+            "days": 0
+          },
+          "url": "https://docs.google.com/spreadsheets/d/acme-roi-calculator/edit",
+          "note": "Make a copy. Enter a prospect's monthly invoice volume and current per-invoice price to see 12-month cost against our platform fee.",
+          "demo_link": true,
+          "roles": [
+            "ae",
+            "am"
+          ]
+        },
+        {
+          "id": "c18",
+          "title": "Implementation runbook",
+          "type": "document",
+          "trigger": {
+            "kind": "completed",
+            "step": "c16",
+            "days": 0
+          },
+          "url": "https://docs.google.com/document/d/acme-implementation-runbook/edit",
+          "note": "The week-by-week plan behind the 21-day go-live. Know who does what in week one.",
+          "demo_link": true,
+          "roles": [
+            "cs"
+          ]
+        },
+        {
+          "id": "c19",
+          "title": "Discovery, demo and the ROI case",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "c17",
+            "days": 0
+          },
+          "module": "ae-discovery",
+          "body": "Run discovery across all four personas, tailor the demo, and build an ROI case the CFO actually sees.",
+          "roles": [
+            "ae"
+          ]
+        },
+        {
+          "id": "c20",
+          "title": "Negotiation and deal desk",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "c19",
+            "days": 0
+          },
+          "module": "ae-negotiation",
+          "body": "How to hold price against Tallyline's Q4 discounting and Ledgerly's free tier, and when to bring in deal desk.",
+          "roles": [
+            "ae"
+          ]
+        },
+        {
+          "id": "c21",
+          "title": "Expansion and upsell",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "c17",
+            "days": 0
+          },
+          "module": "am-expansion",
+          "body": "Spot accounts near their plan limit, sell Core to Pro, attach global payments and use the Harbor Bank card rebate.",
+          "roles": [
+            "am"
+          ]
+        },
+        {
+          "id": "c22",
+          "title": "Customer onboarding and renewal risk",
+          "type": "content",
+          "trigger": {
+            "kind": "completed",
+            "step": "c18",
+            "days": 0
+          },
+          "module": "cs-onboarding",
+          "body": "Hit the 21-day go-live, then watch for the renewal risks: NorthPeak's AP module, low capture use and a champion who leaves.",
+          "roles": [
+            "cs"
+          ]
+        },
+        {
+          "id": "c23",
+          "title": "Certification call: discovery with a Controller",
+          "type": "pitch",
+          "trigger": {
+            "kind": "completed",
+            "step": "c20",
+            "days": 1
+          },
+          "buyer": "omar",
+          "level": 3,
+          "hire_brief": "Omar Haddad, Controller at Lakeview Distribution, is comparing Acme with NorthPeak's new AP module. Run discovery and get him to bring the CFO to a demo.",
+          "buyer_brief": "Your team spends about 8 hours a week on manual matching, and 30% of invoices arrive as scanned paper. You haven't checked whether NorthPeak's module reads them. Only agree to bring the CFO if the rep uncovers the paper-invoice problem.",
+          "goal": "Get a demo booked with the CFO in the room.",
+          "pass": 75,
+          "roles": [
+            "ae"
+          ]
+        },
+        {
+          "id": "c24",
+          "title": "Certification call: expansion before renewal",
+          "type": "pitch",
+          "trigger": {
+            "kind": "completed",
+            "step": "c21",
+            "days": 1
+          },
+          "buyer": "kim",
+          "level": 3,
+          "hire_brief": "Kim Tran, AP Manager at Fernwood Retail, is on Core and processed 940 invoices last month. Renewal is in four months. Get her to set up a Pro conversation with her Controller.",
+          "buyer_brief": "You worry about a budget fight with your Controller. You'd champion Pro if you could show it cuts vendor status calls. Don't bring that up yourself.",
+          "goal": "Agree to a Pro conversation with the Controller before renewal.",
+          "pass": 75,
+          "roles": [
+            "am"
+          ]
+        },
+        {
+          "id": "c25",
+          "title": "Certification call: unblock go-live",
+          "type": "pitch",
+          "trigger": {
+            "kind": "completed",
+            "step": "c22",
+            "days": 1
+          },
+          "buyer": "daniel",
+          "level": 3,
+          "hire_brief": "Daniel Ruiz, CIO at Summit Freight Group, is blocking go-live until SCIM is available. Agree a path to go-live this month without promising a roadmap date.",
+          "buyer_brief": "You'd accept SSO now with manual user provisioning, as long as someone owns the user list. Say no to anything that sounds like a roadmap promise.",
+          "goal": "Agree a path to go-live this month.",
+          "pass": 75,
+          "roles": [
+            "cs"
+          ]
+        }
+      ]
     }
   ]
 }

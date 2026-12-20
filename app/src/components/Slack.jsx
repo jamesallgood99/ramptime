@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Avatar, Icon } from './ui.jsx';
 import { shortDate } from '../lib/model.js';
+import { detectLink } from '../lib/paths.js';
+import { QuizBlock } from './StepView.jsx';
 
 const dayLabel = (d, today) => (d === today ? 'Today' : new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }));
 
@@ -56,7 +58,52 @@ function ModuleBlock({ m, onOpen }) {
   );
 }
 
-function Message({ msg, data, person, onOpenModule, onComplete, isLive }) {
+function StepBlock({ data, step: s, buyers, live, onOpen, onComplete, onStartCall }) {
+  const module = s.module && data.modules.find((m) => m.id === s.module);
+  const buyer = s.type === 'pitch' && buyers?.find((b) => b.id === s.buyer);
+  const link = s.url && detectLink(s.url);
+  const checkQuiz = (s.type === 'content' || s.type === 'video') && module?.quiz?.length ? module.quiz : null;
+  return (
+    <>
+      <div className="slack-card">
+        {s.type === 'video' && (
+          <button className="slack-video" onClick={onOpen} aria-label={`Watch ${s.title}`}>
+            <Icon name="play" /><span>{s.presenter || module?.video?.who}<small>{s.length || module?.video?.length}{link ? ` · ${link.provider}` : ''}</small></span>
+          </button>
+        )}
+        <div className="slack-card-body">
+          <b>{{ content: 'Read', video: 'Watch', document: 'Open', quiz: 'Quiz', pitch: 'Practice call' }[s.type]}: {s.title}</b>
+          {s.type === 'pitch' ? (
+            <>
+              <span>{buyer?.name}, {buyer?.title} at {buyer?.company} · level {s.level}</span>
+              <span className="slack-brief">{s.hire_brief}</span>
+              <span><b>Goal:</b> {s.goal}</span>
+            </>
+          ) : s.type === 'quiz' ? (
+            <span>{s.questions.length} questions. Pass mark {s.pass}%.</span>
+          ) : (
+            <span>{s.note || s.body || module?.summary}</span>
+          )}
+          <small>Step {s.n}{s.type === 'document' && link ? ` · ${link.provider}` : ''}{module ? ` · ${module.minutes} min` : ''}</small>
+        </div>
+        <div className="slack-btns">
+          {s.type === 'pitch'
+            ? <button className="slack-btn primary" onClick={() => onStartCall(s)}>Start the call</button>
+            : s.type === 'document' && !s.demo_link
+              ? <a className="slack-btn primary" href={s.url} target="_blank" rel="noreferrer">Open in {link?.provider ?? 'a new tab'}</a>
+              : s.type !== 'quiz' && <button className="slack-btn primary" onClick={onOpen}>{s.type === 'video' ? 'Watch' : 'Open'}</button>}
+        </div>
+      </div>
+      {live && s.type === 'quiz' && <QuizBlock questions={s.questions} pass={s.pass} onPassed={() => onComplete(s)} />}
+      {live && checkQuiz && <><p>When you're done, answer {checkQuiz.length > 1 ? 'these' : 'this'} and I'll mark it complete:</p><InlineQuiz questions={checkQuiz} onPassed={() => onComplete(s)} /></>}
+      {live && !checkQuiz && (s.type === 'content' || s.type === 'video' || s.type === 'document') && (
+        <div className="slack-btns"><button className="slack-btn" onClick={() => onComplete(s)}>{s.type === 'video' ? 'I watched it' : 'Done'}</button></div>
+      )}
+    </>
+  );
+}
+
+function Message({ msg, data, person, buyers, live, onOpenModule, onOpenStep, onComplete, onStartCall, isLive }) {
   const first = person.name.split(' ')[0];
   const mine = msg.from === 'me';
   const head = (
@@ -87,6 +134,17 @@ function Message({ msg, data, person, onOpenModule, onComplete, isLive }) {
         </>
       );
       break;
+    case 'step':
+      body = (
+        <>
+          <p>{msg.live ? (msg.step.type === 'pitch' ? `Time to practice, ${first}:` : msg.step.type === 'quiz' ? `Quick check, ${first}:` : `${msg.step.type === 'video' ? 'Here’s a video for you' : 'Here’s your next step'}, ${first}:`) : `Step ${msg.step.n} for you:`}</p>
+          <StepBlock data={data} step={msg.step} buyers={buyers} live={msg.live} onOpen={() => onOpenStep(msg.step.id)} onComplete={onComplete} onStartCall={onStartCall} />
+        </>
+      );
+      break;
+    case 'step-done':
+      body = <p className="slack-result"><Icon name="check" className="i14" />Step {msg.step.n} done: <b>{msg.step.title}</b>.{msg.step.type === 'quiz' ? ' Quiz passed.' : msg.step.type === 'pitch' ? ' Call passed.' : ''}</p>;
+      break;
     case 'quiz-result':
       body = <p className="slack-result"><Icon name="check" className="i14" />Quiz on <b>{msg.module.title}</b>: {msg.right} of {msg.of} right. Marked complete.</p>;
       break;
@@ -107,9 +165,9 @@ function Message({ msg, data, person, onOpenModule, onComplete, isLive }) {
     case 'nudge':
       body = (
         <>
-          <p>You've been on <b>{msg.module.title}</b> for {msg.days} days. Want the five-minute version, or should I ask {person.buddy} to walk you through it?</p>
+          <p><b>{msg.step.title}</b> has been waiting {msg.days} days. Want to pick it up now, or should I ask {person.buddy} to walk you through it?</p>
           <div className="slack-btns">
-            <button className="slack-btn" onClick={() => onOpenModule(msg.module.id)}>Five-minute version</button>
+            <button className="slack-btn" onClick={() => onOpenStep(msg.step.id)}>Pick it up</button>
             <button className="slack-btn">Ask {person.buddy.split(' ')[0]}</button>
           </div>
         </>
@@ -139,7 +197,7 @@ function Message({ msg, data, person, onOpenModule, onComplete, isLive }) {
   );
 }
 
-export default function ChloeSlack({ data, person, thread, live, busy, onOpenModule, onComplete, onReply, compact }) {
+export default function ChloeSlack({ data, person, thread, live, busy, buyers, onOpenModule, onOpenStep, onComplete, onStartCall, onReply, compact }) {
   const [draft, setDraft] = useState('');
   const endRef = useRef(null);
   const today = data.meta.as_of;
@@ -168,7 +226,7 @@ export default function ChloeSlack({ data, person, thread, live, busy, onOpenMod
             return (
               <React.Fragment key={m.id}>
                 {divider}
-                <Message msg={m} data={data} person={person} onOpenModule={onOpenModule} onComplete={onComplete} isLive={m.live} />
+                <Message msg={m} data={data} person={person} buyers={buyers} live={live} onOpenModule={onOpenModule} onOpenStep={onOpenStep} onComplete={onComplete} onStartCall={onStartCall} isLive={m.live} />
               </React.Fragment>
             );
           })}
@@ -203,8 +261,8 @@ export function ChloeAdmin({ data, people, selected, onSelect, children }) {
           <h3 className="panel-title">Schedule</h3>
           <dl className="brief-dl">
             <dt>Sends at</dt><dd>{data.chloe.cadence.send_time}, workdays</dd>
-            <dt>Per day</dt><dd>Up to {data.chloe.cadence.modules_per_day} modules</dd>
-            <dt>Quizzes</dt><dd>After every module, in the thread</dd>
+            <dt>What she sends</dt><dd>Each step on the hire's path, when its trigger fires</dd>
+            <dt>Quizzes</dt><dd>In the thread, with the step's pass mark</dd>
             <dt>Nudges</dt><dd>After {data.chloe.cadence.nudge_after_days} days on one module</dd>
           </dl>
         </div>
@@ -212,7 +270,7 @@ export function ChloeAdmin({ data, people, selected, onSelect, children }) {
       <div className="section-head section">
         <h2>Preview a thread</h2>
         <select value={selected} onChange={(e) => onSelect(e.target.value)} style={{ width: 'auto' }}>
-          {people.map((p) => <option key={p.id} value={p.id}>{p.name}, {p.role.toUpperCase()}, day {p.day}</option>)}
+          {people.map((p) => <option key={p.id} value={p.id}>{p.name}, {p.role === 'team' ? 'non-sales' : p.role.toUpperCase()}, day {p.day}</option>)}
         </select>
       </div>
       {children}

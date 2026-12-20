@@ -42,14 +42,14 @@ function Quiz({ quiz, flagged, onPassed }) {
   );
 }
 
-export function ModuleDetail({ data, module: m, pending, onBack, onOpenLaunch, hire, done, onComplete }) {
+export function ModuleDetail({ data, module: m, pending, onBack, onOpenLaunch, hire, done, onComplete, embedded }) {
   const reviews = pending[m.id] ?? [];
   const flagged = new Set(reviews.map((r) => r.launch.id));
   const isFlag = (x) => x?.flag && flagged.has(x.flag);
   return (
     <div className="module-detail">
-      <button className="btn ghost small back" onClick={onBack}>← All modules</button>
-      <div className="module-head">
+      {!embedded && <button className="btn ghost small back" onClick={onBack}>← All modules</button>}
+      {embedded ? <p className="brief-summary">{m.summary}</p> : <div className="module-head">
         <div>
           <span className="eyebrow">{m.section} · {m.format} · {m.minutes} min</span>
           <h2 className="module-title">{m.title}</h2>
@@ -61,7 +61,7 @@ export function ModuleDetail({ data, module: m, pending, onBack, onOpenLaunch, h
             {m.restricted && <span className="chip flagged"><Icon name="lock" className="i12" />Restricted</span>}
           </div>
         </div>
-      </div>
+      </div>}
 
       {reviews.length > 0 && !hire && (
         <div className="review-note">

@@ -41,7 +41,7 @@ Use **Viewing as** at the top of the sidebar to switch between the PMM lead's vi
 | --- | --- |
 | **Home** | Progress, what's next, the latest from Chloe, certification gates, buyer difficulty level, and your manager and buddy |
 | **Chloe** | The Slack DM with Chloe: welcome, each module as it's sent, videos, quizzes you answer in the thread, a launch heads-up with a refresher question, nudges when you're stuck, and answers to your questions. Pass a quiz and your progress updates everywhere |
-| **My content** | Every module on your path, with videos, transcripts and quizzes |
+| **My path** | Every step on your path, in order, with what's done, what's ready, and when the rest arrives |
 | **Buyers** | Sales calls with synthetic buyers. Pick a buyer, a scenario and any difficulty level you've unlocked, then get graded |
 
 Progress you make as a new hire is saved in your browser. **Reset demo progress** clears it.
@@ -50,6 +50,7 @@ Progress you make as a new hire is saved in your browser. **Reset demo progress*
 
 | View | What it shows |
 | --- | --- |
+| **Path builder** | Build an onboarding path for each kind of hire, step by step. See below |
 | **Overview** | New hires ramping, modules waiting on a launch review, ramp time before and after, and who needs attention |
 | **Curriculum** | 19 modules: founder story, industry history, personas, product/market fit, how we market, product demo, battlecards, pricing, proof, handoffs and roadmap, plus SDR, AE, AM and CS tracks. Exec videos (CEO, CTO, Head of People) come with timestamped transcripts |
 | **People** | Each new hire's path, certification gates, role-play score, ramp milestones, and refreshers owed after a launch |
@@ -70,6 +71,28 @@ pillar order, the ROI case and a line in the CEO's founder video. Two are approv
 waiting on their owners, so those modules show the current text with the proposed change beside it.
 Five people who were already certified owe a refresher. An SDR's role-play lost points for opening a
 CFO call with close speed.
+
+## The path builder
+
+PMM builds one path per kind of hire, and each new hire is assigned a path by role. Every step is one of five types:
+
+| Step | What it holds |
+| --- | --- |
+| **Content** | A lesson written in the builder, or a module from the curriculum (which brings its lessons, quiz and launch reviews with it) |
+| **Video** | A Vimeo, Google Drive, YouTube or Loom link. The builder recognizes the link and previews it; new hires watch it inside RampTime |
+| **Document** | A Google Doc, Sheet, Slides deck or Drive file, with instructions on what to do with it |
+| **Quiz** | Multiple-choice questions, the right answer, why it's right, and a pass mark |
+| **Persona pitch** | A practice call with a synthetic buyer at a set difficulty. Two briefs: one tells the buyer what they're trying to do and what to hold back, the other tells the new hire their situation and goal. **Only the new hire's brief is ever shown to the new hire** |
+
+Each step goes out on a trigger: **a number of days after the hire's start date**, or **when an earlier step is done**, plus an optional delay. On a path shared by several roles, a step can be limited to some of them.
+
+The demo has three paths:
+
+- **Company foundations** (10 steps) for non-sales hires in product, engineering, finance, operations and People. It ends with a friendly two-minute pitch to a CFO at a dinner party.
+- **SDR and BDR** (17 steps): foundations, a certification quiz, pricing, sequence templates, prospecting, a warm-up call and a level-3 certification call.
+- **AE, AM and CS** (25 steps, 19 or 20 for each role): shared foundations and certification, then role-only steps: an ROI calculator and discovery for AEs, expansion for AMs, the implementation runbook for CS, and a certification call for each.
+
+Chloe sends each step in Slack when its trigger fires, and the new hire's homepage and path show the same steps. Edits in the builder are saved in your browser.
 
 ## Buyers, personalities and difficulty
 
@@ -131,6 +154,7 @@ Everything lives in `app/public/data/ramptime.json`:
 - **`launches`**: your launches, with the docs and claims each one changed.
 - **`buyers`**, **`traits`** and **`difficulty`**: your synthetic buyers, their personalities and the difficulty ladder.
 - **`scenarios`** and **`personas`**: certification calls, and the persona data buyers are built on.
+- **`paths`**: onboarding paths, their steps and triggers.
 - **`chloe`**: her schedule and rules.
 - **`people`**, **`ramp`**, **`gaps`**: your cohort, ramp metrics and unanswered questions.
 
@@ -141,6 +165,7 @@ docs/PRD.md                 the product requirements
 app/                        the React app (Vite)
   public/data/ramptime.json the demo curriculum, launches, people and gaps
   src/lib/agent.js          the prompts: Chloe and Ask, buyer replies, grading, launch review
+  src/lib/paths.js          step types, link detection, triggers and each hire's schedule
   src/lib/chloe.js          builds each new hire's Slack thread from their path and progress
   src/lib/model.js          review state, paths, refreshers and progress
   src/components/           one file per view, plus the tour

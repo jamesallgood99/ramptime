@@ -114,12 +114,32 @@ RampTime is a Hivemind consumer with its own context pack:
 
 It reads personas (which also define the role-play buyers), messaging pillars, pricing, competitors, win/loss findings and documents. It writes back two signals: unanswered questions, as candidate objections or gaps, and role-play findings, such as which openers fail with which persona.
 
+## Onboarding paths and the path builder
+
+A path is an ordered list of steps for one kind of hire. Paths are assigned by role, and one path can serve several roles.
+
+**Step types**
+
+| Type | Fields |
+| --- | --- |
+| Content | Title, lesson text, or a linked curriculum module |
+| Video | Vimeo, Google Drive, YouTube or Loom link (detected and embedded), presenter, length, what to watch for, optional transcript from the curriculum |
+| Document | Google Drive link (Docs, Sheets, Slides or any file), instructions |
+| Quiz | Questions, answers, the right answer, an explanation, a pass mark |
+| Persona pitch | Buyer, difficulty level, pass mark, goal, instructions for the buyer, instructions for the new hire |
+
+**Triggers.** Each step goes out either a set number of days after the hire's start date, or when an earlier step is done, plus an optional number of days. A step can only wait on an earlier step; moving or deleting steps re-points anything waiting on them. If a step waits on a step the hire's role skips, it waits on the nearest earlier step instead.
+
+**Persona pitches have two briefs.** The buyer's instructions (what they're trying to do, what they know, what they'll only reveal to good questions) go to the model and are never rendered in any new hire view, in the app or in Slack. The new hire sees only their own brief and the goal. Grading uses both.
+
+**Demo paths.** Company foundations for non-sales hires, SDR and BDR, and a shared AE, AM and CS path with role-only steps and a certification call per role.
+
 ## Chloe, the onboarding assistant
 
 Chloe delivers the curriculum where new hires already work: a Slack DM.
 
 - **Welcome.** On day one she introduces herself, the path, the manager and the buddy.
-- **Daily drops.** At 9:00 AM on workdays she sends the next modules on the path, two a day at most. Reading comes as a card with the summary; videos come with a player and the transcript.
+- **Steps as they unlock.** She sends each step on the hire's path when its trigger fires. Reading comes as a card, videos with a player, documents with an Open in Google Drive button, and persona pitches with the new hire's brief and a Start the call button.
 - **Quizzes in the thread.** After each module she asks its quiz questions as buttons. A wrong answer shows a retry; passing marks the module done, which updates the homepage, the manager's view and certification.
 - **Nudges.** After three days on one module she offers a five-minute version or the buddy. After five, she tells the manager.
 - **Launch heads-ups.** The day after a launch, anyone who had already finished an affected module gets what's changing, a refresher question, and the edits highlighted in each module until the owners approve them.
@@ -167,7 +187,7 @@ The demo loads Google Analytics (measurement ID G-BYF2QH090L) and sends events f
 
 ## Roadmap
 
-1. **v1 (this demo):** curriculum, paths, certification, Chloe in Slack, the new hire homepage, synthetic buyers with personalities and difficulty, Ask, launch reviews, gaps.
+1. **v1 (this demo):** curriculum, the path builder, certification, Chloe in Slack, the new hire homepage, synthetic buyers with personalities and difficulty, Ask, launch reviews, gaps.
 2. **v2:** Chloe as a real Slack app; subscribe to Hivemind launch events; Slack approvals for module owners.
 3. **v3:** CRM-linked ramp metrics; manager digests; gaps pushed back to Hivemind as objections.
 4. **v4:** call review: grade real recorded calls against the curriculum, not just role-plays.

@@ -165,7 +165,7 @@ function Call({ data, ladder, buyer, scenario, level, live, busy, demo, onReply,
   );
 }
 
-export default function Buyers({ data, buyers, ladder, person, admin, initialBuyer, live, busy, onSaveBuyer, onLadder, onReply, onGrade, needKey, unlocked }) {
+export default function Buyers({ data, buyers, ladder, person, admin, initialBuyer, pitch, onPitchGraded, onBackToStep, live, busy, onSaveBuyer, onLadder, onReply, onGrade, needKey, unlocked }) {
   const role = person?.role;
   const preferred = role && data.scenarios.find((s) => s.role === role)?.buyer;
   const [bid, setBid] = useState(initialBuyer ?? preferred ?? data.practice_demo.buyer);
@@ -177,6 +177,31 @@ export default function Buyers({ data, buyers, ladder, person, admin, initialBuy
   const [level, setLevel] = useState(admin ? data.practice_demo.level : maxLevel);
   const [editing, setEditing] = useState(false);
   const certScenario = role && data.certifications.find((c) => c.role === role);
+
+  if (pitch) {
+    // A persona pitch from the path: fixed buyer and level. The buyer's instructions go to the model only.
+    const pb = buyers.find((b) => b.id === pitch.buyer) ?? buyers[0];
+    const sc = { id: `pitch-${pitch.id}`, role: role ?? 'all', buyer: pb.id, title: pitch.title, setup: pitch.hire_brief, goal: pitch.goal, hidden: pitch.buyer_brief };
+    return (
+      <>
+        <div className="panel level-card">
+          <span className={`level-badge big l${pitch.level}`}>{pitch.level}</span>
+          <div>
+            <span className="eyebrow">Step {pitch.n} of your path · persona pitch</span>
+            <h3>{pitch.title}</h3>
+            <p className="note">Pass mark {pitch.pass}. When you end the call, it's graded and the step is marked done if you pass.</p>
+          </div>
+          <button className="btn small" onClick={onBackToStep}>Back to the step</button>
+        </div>
+        <div className="section">
+          <Call key={sc.id} data={data} ladder={ladder} buyer={pb} scenario={sc} level={pitch.level} live={live} busy={busy}
+            demo={null} onReply={onReply} needKey={needKey} me={person ? `${person.name.split(' ')[0]}, the new hire` : 'the rep'}
+            onGrade={async (scn, lvl, transcript) => { const g = await onGrade(scn, lvl, transcript); if (g) onPitchGraded?.(g); return g; }} />
+        </div>
+        {!live && <p className="note section">Add a Claude API key in Settings to run the call. For the demo, you can <button className="toggle-link" onClick={() => onPitchGraded?.({ overall: pitch.pass, skipped: true })}>skip this call</button> and keep going.</p>}
+      </>
+    );
+  }
 
   return (
     <>

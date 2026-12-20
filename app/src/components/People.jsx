@@ -92,11 +92,11 @@ export default function People({ data, people, openId, onOpen, onOpenModule, onP
           {people.map((p) => (
             <tr key={p.id} className="clickable" onClick={() => onOpen(p.id)}>
               <td><div className="row" style={{ flexWrap: 'nowrap' }}><Avatar name={p.name} /><b>{p.name}</b></div></td>
-              <td>{roleShort(data, p.role)}</td>
+              <td>{p.title ?? roleShort(data, p.role)}</td>
               <td>{p.day}</td>
               <td>
-                <div className="mini-bar"><span style={{ width: `${p.pct * 100}%` }} /></div>
-                <small className="note">{p.complete} of {p.total}{p.next ? ` · next: ${p.next.title}` : ''}</small>
+                <div className="mini-bar"><span style={{ width: `${(p.steps?.pct ?? p.pct) * 100}%` }} /></div>
+                <small className="note">{p.steps ? `${p.steps.done} of ${p.steps.total} steps · ${p.steps.path?.name}` : `${p.complete} of ${p.total}`}</small>
               </td>
               <td><div className="row" style={{ gap: 4 }}>{p.certs.map((c) => <CertPill key={c.id} c={c} />)}</div></td>
               <td>{p.roleplay ?? '–'}</td>
