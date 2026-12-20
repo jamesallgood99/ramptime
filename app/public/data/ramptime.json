@@ -30,8 +30,8 @@
     },
     {
       "id": "cs",
-      "label": "Customer Success",
-      "short": "CS"
+      "label": "Customer Success Manager",
+      "short": "CSM"
     },
     {
       "id": "team",
@@ -1156,7 +1156,7 @@
     {
       "id": "cs",
       "role": "cs",
-      "label": "CS certification",
+      "label": "CSM certification",
       "modules": [
         "cs-onboarding",
         "roadmap"
@@ -2132,8 +2132,8 @@
   "paths": [
     {
       "id": "path-team",
-      "name": "Company foundations",
-      "audience": "Non-sales employees: product, engineering, finance, operations and People",
+      "name": "Non-sales",
+      "audience": "Non-sales employees: product, engineering, design, finance, operations and People",
       "roles": [
         "team"
       ],
@@ -2319,7 +2319,7 @@
     },
     {
       "id": "path-sdr",
-      "name": "SDR and BDR",
+      "name": "SDRs and BDRs",
       "audience": "Sales and business development reps",
       "roles": [
         "sdr"
@@ -2601,12 +2601,12 @@
     },
     {
       "id": "path-customer",
-      "name": "AE, AM and CS",
-      "audience": "Account executives, account managers and customer success reps",
+      "name": "AEs, CSMs and AMs",
+      "audience": "Account executives, customer success managers and account managers",
       "roles": [
         "ae",
-        "am",
-        "cs"
+        "cs",
+        "am"
       ],
       "description": "One shared path for everyone who owns a customer conversation. Core foundations and certification, then a role track and a certification call for each role.",
       "owner": "Sales enablement",

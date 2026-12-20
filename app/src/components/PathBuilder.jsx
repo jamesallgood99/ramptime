@@ -2,7 +2,15 @@ import React, { useState } from 'react';
 import { Avatar, Icon } from './ui.jsx';
 import { STEP_TYPES, typeMeta, detectLink, triggerText, newStep } from '../lib/paths.js';
 
-const ROLE_OPTS = [['team', 'Non-sales'], ['sdr', 'SDR / BDR'], ['ae', 'AE'], ['am', 'AM'], ['cs', 'CS']];
+// Paths are assigned to one of three groups of people.
+const GROUPS = [
+  { id: 'team', label: 'Non-sales', roles: ['team'] },
+  { id: 'customer', label: 'AEs, CSMs and AMs', roles: ['ae', 'cs', 'am'] },
+  { id: 'sdr', label: 'SDRs and BDRs', roles: ['sdr'] },
+];
+// Inside the AE, CSM and AM group, a step can go to just some of those roles.
+const ROLE_OPTS = [['ae', 'AEs'], ['cs', 'CSMs'], ['am', 'AMs']];
+const groupOf = (roles) => GROUPS.find((g) => g.roles.some((r) => roles.includes(r)));
 
 function LinkField({ label, help, value, onChange, want }) {
   const link = detectLink(value);
@@ -59,7 +67,7 @@ function QuizEditor({ step, set }) {
   );
 }
 
-function StepEditor({ data, buyers, ladder, step, steps, onChange, onDelete, onMove, index }) {
+function StepEditor({ data, buyers, ladder, step, steps, onChange, onDelete, onMove, index, shared }) {
   const set = (patch) => onChange({ ...step, ...patch });
   const t = step.trigger;
   const earlier = steps.slice(0, index);
@@ -100,7 +108,7 @@ function StepEditor({ data, buyers, ladder, step, steps, onChange, onDelete, onM
         )}
       </fieldset>
 
-      <div className="field">Who gets this step
+      {shared && <div className="field">Who in this group gets this step
         <div className="role-checks">
           {ROLE_OPTS.map(([id, label]) => (
             <label key={id}><input type="checkbox" checked={!step.roles?.length || step.roles.includes(id)}
@@ -111,8 +119,8 @@ function StepEditor({ data, buyers, ladder, step, steps, onChange, onDelete, onM
               }} />{label}</label>
           ))}
         </div>
-        <small className="note">Only matters on a path shared by several roles.</small>
-      </div>
+        <small className="note">Leave all three ticked for everyone on the path.</small>
+      </div>}
 
       {step.type === 'content' && (
         <>
@@ -240,7 +248,7 @@ export default function PathBuilder({ data, paths, buyers, ladder, people, onCha
           <button key={p.id} className="persona-option" aria-pressed={p.id === path.id} onClick={() => { setPid(p.id); setSid(null); }}>
             <span style={{ flex: 1 }}>
               <span className="name" style={{ display: 'block' }}>{p.name}</span>
-              <span className="meta">{p.steps.length} steps · {p.roles.map((r) => ROLE_OPTS.find((x) => x[0] === r)?.[1]).join(', ')}</span>
+              <span className="meta">{p.steps.length} steps · {groupOf(p.roles)?.label ?? 'Not assigned yet'}</span>
             </span>
           </button>
         ))}
@@ -254,16 +262,20 @@ export default function PathBuilder({ data, paths, buyers, ladder, people, onCha
             <label className="field" style={{ flex: 1 }}>Owner<input type="text" value={path.owner} onChange={(e) => setPath({ owner: e.target.value })} /></label>
           </div>
           <label className="field">Who it's for<input type="text" value={path.audience} onChange={(e) => setPath({ audience: e.target.value })} /></label>
-          <div className="field">Assigned automatically to
+          <div className="field">Assigned to
             <div className="role-checks">
-              {ROLE_OPTS.map(([id, label]) => {
-                const taken = paths.find((p) => p.id !== path.id && p.roles.includes(id));
+              {GROUPS.map((g) => {
+                const taken = paths.find((p) => p.id !== path.id && g.roles.some((r) => p.roles.includes(r)));
+                const on = g.roles.some((r) => path.roles.includes(r));
                 return (
-                  <label key={id} title={taken ? `Assigned to ${taken.name}` : ''}><input type="checkbox" checked={path.roles.includes(id)} disabled={Boolean(taken)}
-                    onChange={(e) => setPath({ roles: e.target.checked ? [...path.roles, id] : path.roles.filter((r) => r !== id) })} />{label}{taken ? ` (on ${taken.name})` : ''}</label>
+                  <label key={g.id} title={taken ? `Assigned to ${taken.name}` : ''}>
+                    <input type="radio" name={`group-${path.id}`} checked={on} disabled={Boolean(taken)} onChange={() => setPath({ roles: g.roles })} />
+                    {g.label}{taken ? ' (has its own path)' : ''}
+                  </label>
                 );
               })}
             </div>
+            <small className="note">Every new hire in the group gets this path. Each group has one path.</small>
           </div>
           {assigned.length > 0 && (
             <div className="row assigned">
@@ -296,7 +308,7 @@ export default function PathBuilder({ data, paths, buyers, ladder, people, onCha
                 </button>
                 {s.id === sid && (
                   <StepEditor data={data} buyers={buyers} ladder={ladder} step={s} steps={steps} index={i}
-                    onChange={(ns) => setSteps(steps.map((x) => (x.id === s.id ? ns : x)))} onDelete={() => del(s.id)} onMove={(dir) => move(s.id, dir)} />
+                    shared={groupOf(path.roles)?.id === 'customer'} onChange={(ns) => setSteps(steps.map((x) => (x.id === s.id ? ns : x)))} onDelete={() => del(s.id)} onMove={(dir) => move(s.id, dir)} />
                 )}
               </li>
             );

@@ -116,7 +116,7 @@ It reads personas (which also define the role-play buyers), messaging pillars, p
 
 ## Onboarding paths and the path builder
 
-A path is an ordered list of steps for one kind of hire. Paths are assigned by role, and one path can serve several roles.
+A path is an ordered list of steps for one group of hires. There are three groups, each with one path: non-sales; AEs, CSMs and AMs; and SDRs and BDRs. On the AE, CSM and AM path, a step can be limited to some of those roles.
 
 **Step types**
 
@@ -132,7 +132,7 @@ A path is an ordered list of steps for one kind of hire. Paths are assigned by r
 
 **Persona pitches have two briefs.** The buyer's instructions (what they're trying to do, what they know, what they'll only reveal to good questions) go to the model and are never rendered in any new hire view, in the app or in Slack. The new hire sees only their own brief and the goal. Grading uses both.
 
-**Demo paths.** Company foundations for non-sales hires, SDR and BDR, and a shared AE, AM and CS path with role-only steps and a certification call per role.
+**Demo paths.** Non-sales, SDRs and BDRs, and AEs, CSMs and AMs, the last with role-only steps and a certification call per role.
 
 ## Chloe, the onboarding assistant
 

@@ -84,13 +84,13 @@ PMM builds one path per kind of hire, and each new hire is assigned a path by ro
 | **Quiz** | Multiple-choice questions, the right answer, why it's right, and a pass mark |
 | **Persona pitch** | A practice call with a synthetic buyer at a set difficulty. Two briefs: one tells the buyer what they're trying to do and what to hold back, the other tells the new hire their situation and goal. **Only the new hire's brief is ever shown to the new hire** |
 
-Each step goes out on a trigger: **a number of days after the hire's start date**, or **when an earlier step is done**, plus an optional delay. On a path shared by several roles, a step can be limited to some of them.
+Each step goes out on a trigger: **a number of days after the hire's start date**, or **when an earlier step is done**, plus an optional delay. Paths are assigned to one of three groups: non-sales, AEs, CSMs and AMs, and SDRs and BDRs. On the AE, CSM and AM path, a step can go to just some of those roles.
 
 The demo has three paths:
 
-- **Company foundations** (10 steps) for non-sales hires in product, engineering, finance, operations and People. It ends with a friendly two-minute pitch to a CFO at a dinner party.
-- **SDR and BDR** (17 steps): foundations, a certification quiz, pricing, sequence templates, prospecting, a warm-up call and a level-3 certification call.
-- **AE, AM and CS** (25 steps, 19 or 20 for each role): shared foundations and certification, then role-only steps: an ROI calculator and discovery for AEs, expansion for AMs, the implementation runbook for CS, and a certification call for each.
+- **Non-sales** (10 steps) for non-sales hires in product, engineering, finance, operations and People. It ends with a friendly two-minute pitch to a CFO at a dinner party.
+- **SDRs and BDRs** (17 steps): foundations, a certification quiz, pricing, sequence templates, prospecting, a warm-up call and a level-3 certification call.
+- **AEs, CSMs and AMs** (25 steps, 19 or 20 for each role): shared foundations and certification, then role-only steps: an ROI calculator and discovery for AEs, expansion for AMs, the implementation runbook for CSMs, and a certification call for each.
 
 Chloe sends each step in Slack when its trigger fires, and the new hire's homepage and path show the same steps. Edits in the builder are saved in your browser.
 
